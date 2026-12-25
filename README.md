@@ -1,5 +1,7 @@
 # Challan checker
 
+**Try it: https://challan-checker-4iia.onrender.com** (the first visit can take a minute to wake up)
+
 Traffic cameras in India sometimes fine the wrong person. A scooter in Coimbatore collected
 [249 challans, many with photos of other vehicles](https://www.businesstoday.in/latest/trends/story/a-scooter-in-coimbatore-was-slapped-with-249-traffic-challans-worth-rs3-69-lakh-but-theres-a-twist-545289-2026-07-27).
 Under the 2026 rules, a challan you do not contest within 45 days counts as accepted.
@@ -31,6 +33,7 @@ using only facts you saw on screen and could correct.
 | Speak the answer | Bulbul v4 Flash |
 
 - If two plates differ only in lookalike characters, such as 8 and B, the page shows you the photo and asks. It does not blame the camera for its own reading mistake.
+- A vision model guesses when a plate is blurred. So each photo is read at two sizes, and a plate counts only if both readings agree. Otherwise you type it.
 - Colour alone never makes a challan "wrong", because night photos and repainting change it.
 - If Prism is less than 50% sure of your reason, the page asks again.
 - Every spoken sentence is fixed text, translated once and stored in `static/i18n.json`.
@@ -52,10 +55,15 @@ Open http://localhost:8020 and press one of the sample buttons. The microphone n
 ```bash
 uv run --env-file .env python -m unittest        # rules, letter and translations, no API calls
 uv run --env-file .env python eval_reasons.py    # does Prism find the reason? uses the API
+uv run --env-file .env python eval_plates.py photos/   # are plates read or guessed? uses the API
 ```
 
 `eval_reasons.py` uses made-up Tamil and Hindi sentences. On the 16 written after the prompt was final:
 14 right, 1 wrong, 1 "not sure" (25 December 2026). That set is small.
+
+`eval_plates.py` makes small, blurred copies of your own photos. On 60 copies of 2 real scooter photos, one reading
+gave 24 wrong plates. Two readings that agree gave none: 31 plates were right and 29 were left for the rider to type
+(25 December 2026). Two photos are a small set, and the photos are not in this repo.
 
 ## Put it online
 
@@ -65,6 +73,6 @@ in memory, so it starts again whenever the server restarts.
 
 ## Limits
 
-- Tested only on made-up sample pictures so far, not on real challans.
+- Tested on made-up samples and 2 real scooter photos, not on real challans.
 - The translations were made by a model. Native speakers have not reviewed them yet.
 - The rule text comes from [this LiveLaw article](https://www.livelaw.in/articles/pay-first-ask-later-echallan-enforcement-grievance-system-561646) on Rule 167. States may do it differently. This is not legal advice.

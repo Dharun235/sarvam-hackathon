@@ -126,7 +126,8 @@
   "Look at the photo. Is the number there really different from yours?": "फ़ोटो को देखिए। क्या वहाँ लिखा नंबर प्लेट सचमुच आपके नंबर प्लेट से अलग है?",
   "Not legal advice": "यह कानूनी सलाह नहीं है",
   "Close": "बंद करें",
-  "Same number, different colour": "एक ही नंबर, अलग रंग"
+  "Same number, different colour": "एक ही नंबर, अलग रंग",
+  "Type the number": "नंबर लिखें"
  },
  "ta-IN": {
   "Is this challan really yours?": "இந்த சலான் உண்மையாக உங்களுடையதா?",
@@ -255,7 +256,8 @@
   "Look at the photo. Is the number there really different from yours?": "போட்டோவைப் பாருங்கள். அதில் இருக்கும் நம்பர் பிளேட் உங்களுடையதிலிருந்து உண்மையிலேயே வேறுபட்டிருக்கிறதா?",
   "Not legal advice": "இது சட்ட ஆலோசனை அல்ல",
   "Close": "மூடு",
-  "Same number, different colour": "ஒரே எண், வெவ்வேறு நிறம்"
+  "Same number, different colour": "ஒரே எண், வெவ்வேறு நிறம்",
+  "Type the number": "எண் எழுதுக"
  },
  "te-IN": {
   "Is this challan really yours?": "ఈ చలాన్ నిజంగా మీదేనా?",
@@ -384,7 +386,8 @@
   "Look at the photo. Is the number there really different from yours?": "ఫోటో చూడండి. అందులో ఉన్న నంబర్ ప్లేట్ మీది నుంచి నిజంగా భిన్నంగా ఉందా?",
   "Not legal advice": "ఇది చట్టపరమైన సలహా కాదు",
   "Close": "మూసివేయి",
-  "Same number, different colour": "అదే నంబర్, వేరే రంగు"
+  "Same number, different colour": "అదే నంబర్, వేరే రంగు",
+  "Type the number": "నంబర్ టైప్ చేయండి"
  },
  "kn-IN": {
   "Is this challan really yours?": "ಈ ಚಲಾನ್ ನಿಜವಾಗಿಯೂ ನಿಮ್ಮದೇ?",
@@ -513,7 +516,8 @@
   "Look at the photo. Is the number there really different from yours?": "ಫೋಟೋ ನೋಡಿ. ಅಲ್ಲಿರುವ ನಂಬರ್ ಪ್ಲೇಟ್ ನಿಮ್ಮದಕ್ಕಿಂತ ನಿಜವಾಗಿಯೂ ಬೇರೆಯಾಗಿದೆಯಾ?",
   "Not legal advice": "ಇದು ಕಾನೂನು ಸಲಹೆಯಲ್ಲ",
   "Close": "ಮುಚ್ಚಿ",
-  "Same number, different colour": "ಒಂದೇ ಸಂಖ್ಯೆ, ಬೇರೆ ಬಣ್ಣ"
+  "Same number, different colour": "ಒಂದೇ ಸಂಖ್ಯೆ, ಬೇರೆ ಬಣ್ಣ",
+  "Type the number": "ಸಂಖ್ಯೆಯನ್ನು ಟೈಪ್ ಮಾಡಿ"
  },
  "ml-IN": {
   "Is this challan really yours?": "ഈ ചലൻ ശരിക്കും നിങ്ങളുടേതാണോ?",
@@ -642,7 +646,8 @@
   "Look at the photo. Is the number there really different from yours?": "ഫോട്ടോ നോക്കൂ. അവിടെ കാണുന്ന നമ്പർ പ്ലേറ്റ് നിങ്ങളുടേതിൽ നിന്ന് യഥാർത്ഥത്തിൽ വ്യത്യസ്തമാണോ?",
   "Not legal advice": "ഇത് നിയമപരമായ ഉപദേശമല്ല",
   "Close": "അടയ്ക്കുക",
-  "Same number, different colour": "ഒരേ നമ്പർ, വ്യത്യസ്ത നിറം"
+  "Same number, different colour": "ഒരേ നമ്പർ, വ്യത്യസ്ത നിറം",
+  "Type the number": "നമ്പർ ടൈപ്പ് ചെയ്യുക"
  },
  "mr-IN": {
   "Is this challan really yours?": "हा चलान खरोक्च तुमचा आहे का?",
@@ -771,7 +776,8 @@
   "Look at the photo. Is the number there really different from yours?": "फोटो बघा. त्यातील नंबर प्लेट खरंच तुमच्यापेक्षा वेगळी आहे का?",
   "Not legal advice": "हे कायदेशीर सल्ला नाही",
   "Close": "बंद करा",
-  "Same number, different colour": "तोच नंबर, वेगळा रंग"
+  "Same number, different colour": "तोच नंबर, वेगळा रंग",
+  "Type the number": "क्रमांक टाइप करा"
  },
  "bn-IN": {
   "Is this challan really yours?": "এই চালানটা কি সত্যিই আপনার?",
@@ -900,7 +906,8 @@
   "Look at the photo. Is the number there really different from yours?": "ছবিটা দেখুন। ওখানে দেখা যাচ্ছে যে নাম্বার প্লেট, সেটা কি সত্যিই আপনারটার থেকে আলাদা?",
   "Not legal advice": "এটা আইনি পরামর্শ নয়",
   "Close": "বন্ধ করুন",
-  "Same number, different colour": "একই নম্বর, ভিন্ন রঙ"
+  "Same number, different colour": "একই নম্বর, ভিন্ন রঙ",
+  "Type the number": "নম্বরটি লিখুন"
  },
  "gu-IN": {
   "Is this challan really yours?": "શું આ ચલણ ખરેખર તમારું છે?",
@@ -1029,7 +1036,8 @@
   "Look at the photo. Is the number there really different from yours?": "ફોટો જુઓ. તેમાં નંબર પ્લેટ પર લખ્યો નંબર ખરેખર તમારા નંબરથી અલગ છે?",
   "Not legal advice": "કાનૂની સલાહ નથી",
   "Close": "બંધ કરો",
-  "Same number, different colour": "એક જ નંબર, અલગ રંગ"
+  "Same number, different colour": "એક જ નંબર, અલગ રંગ",
+  "Type the number": "નંબર લખો"
  },
  "pa-IN": {
   "Is this challan really yours?": "ਕੀ ਇਹ ਚਲਾਨ ਸੱਚਮੁੱਚ ਤੁਹਾਡਾ ਹੈ?",
@@ -1158,7 +1166,8 @@
   "Look at the photo. Is the number there really different from yours?": "ਫੋਟੋ ਵੇਖੋ। ਕੀ ਉੱਥੇ ਦਾ ਨੰਬਰ ਪਲੇਟ ਸੱਚਮੁੱਚ ਤੁਹਾਡੇ ਨਾਲੋਂ ਵੱਖਰਾ ਹੈ?",
   "Not legal advice": "ਕਾਨੂੰਨੀ ਸਲਾਹ ਨਹੀਂ ਹੈ",
   "Close": "ਬੰਦ ਕਰੋ",
-  "Same number, different colour": "ਉਹੀ ਨੰਬਰ, ਵੱਖਰਾ ਰੰਗ"
+  "Same number, different colour": "ਉਹੀ ਨੰਬਰ, ਵੱਖਰਾ ਰੰਗ",
+  "Type the number": "ਨੰਬਰ ਲਿਖੋ"
  },
  "od-IN": {
   "Is this challan really yours?": "ଏହି ଚାଲାନ୍ ଆସେ ତ ଆପଣଙ୍କର?",
@@ -1287,6 +1296,7 @@
   "Look at the photo. Is the number there really different from yours?": "ଫୋଟୋଟିକୁ ଦେଖନ୍ତୁ। ସେଠାରେ ଥିବା ନମ୍ବର ପ୍ଲେଟ୍ ଆପଣଙ୍କଠାରୁ ସତ୍ୟି ଅଲଗା କି?",
   "Not legal advice": "ଏହା ଆଇନଗତ ପରାମର୍ଶ ନୁହେଁ",
   "Close": "ବନ୍ଦ କରନ୍ତୁ",
-  "Same number, different colour": "ସମାନ ନମ୍ବର, ଅଲଗା ରଙ୍ଗ"
+  "Same number, different colour": "ସମାନ ନମ୍ବର, ଅଲଗା ରଙ୍ଗ",
+  "Type the number": "ନମ୍ବର ଟାଇପ୍ କରନ୍ତୁ"
  }
 }

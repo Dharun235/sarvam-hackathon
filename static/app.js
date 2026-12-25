@@ -15,7 +15,7 @@ const SAY = {
   photo: "Offence photo", mine: "Your vehicle", plate: "Number plate", type: "Vehicle type", colour: "Colour",
   start: "Start speaking", stop: "Stop and check", answer: "Answer the question", ask: "Tell me what is wrong",
   reading: "Reading the photos. This can take a minute.", checking: "Checking", translating: "Translating",
-  heard: "You said:", listen: "Listen", close: "Close", copy: "Copy the letter", copied: "Copied",
+  heard: "You said:", listen: "Listen", close: "Close", typeIt: "Type the number", copy: "Copy the letter", copied: "Copied",
   offline: "No connection. Check your internet and try again.", failed: "Something went wrong. Please try again.",
   badPhoto: "This photo could not be opened. Try a JPG or PNG.", noMic: "The microphone is blocked. Allow it in your browser, or type instead.",
 };
@@ -156,7 +156,9 @@ function drawFacts() {
     heading.textContent = image.alt = t(SAY[part]);
     image.src = URL.createObjectURL(file);
     image.addEventListener("click", () => window.open(image.src));
-    column.append(heading, image, bare(SAY.plate, facts[part].plate, null, change(part, "plate")),
+    const plate = bare(SAY.plate, facts[part].plate, null, change(part, "plate"));
+    plate.lastChild.placeholder = t(SAY.typeIt); // Seen when the plate could not be read for certain.
+    column.append(heading, image, plate,
       bare(SAY.type, facts[part].type, TYPES, change(part, "type")), bare(SAY.colour, facts[part].colour, COLOURS, change(part, "colour")));
     return column;
   }));

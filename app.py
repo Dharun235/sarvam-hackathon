@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
+from PIL import Image, UnidentifiedImageError
 from pypdf import PdfReader
 from pypdf.errors import PyPdfError
 from sarvamai.core.api_error import ApiError
@@ -24,13 +25,14 @@ import checks
 import sarvam_api
 
 MAX_BYTES = 6 * 1024 * 1024
+MAX_PIXELS = 20_000_000  # The page sends at most 1800 x 1800.
 PDF_PAGES = 2  # Document AI charges for every page.
 IMAGES = {"image/jpeg": b"\xff\xd8\xff", "image/png": b"\x89PNG"}  # Type and the bytes it starts with.
 DOCUMENTS = IMAGES | {"application/pdf": b"%PDF"}
 INDIA = ZoneInfo("Asia/Kolkata")
 
 # Rough highest cost of one request in rupees. Together they keep strangers from using up the Sarvam credit.
-READ_COST, ANSWER_COST, SPEECH_COST, COST_PER_LETTER_CHARACTER = 3, 0.5, 1, 0.002
+READ_COST, ANSWER_COST, SPEECH_COST, COST_PER_LETTER_CHARACTER = 4, 0.5, 1, 0.002
 DAILY_RUPEES = float(os.environ.get("DAILY_RUPEES", "150"))
 PERSON_RUPEES = float(os.environ.get("PERSON_RUPEES", "40"))
 WORDS = json.loads((Path(__file__).parent / "static" / "i18n.json").read_text())
@@ -86,6 +88,14 @@ def load(upload, allowed):
             raise HTTPException(415, "This file could not be opened. Try another one.") from None
         if pages > PDF_PAGES:
             raise HTTPException(413, "This PDF has too many pages. Send only the challan page.")
+    else:
+        try:
+            with Image.open(io.BytesIO(data)) as image:
+                if image.width * image.height > MAX_PIXELS:
+                    raise ValueError("too many pixels")
+                image.verify()
+        except (UnidentifiedImageError, Image.DecompressionBombError, OSError, SyntaxError, ValueError):
+            raise HTTPException(415, "This file could not be opened. Try another one.") from None
     return upload.filename or "file", data, upload.content_type
 
 

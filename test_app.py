@@ -1,10 +1,11 @@
-"""Tests for the usage limit and upload checks. No API calls."""
+"""Tests for the usage limit, upload checks and plate readings. No API calls."""
 
 import io
 import unittest
 from types import SimpleNamespace
 
 from fastapi import HTTPException, UploadFile
+from PIL import Image
 from pypdf import PdfWriter
 from starlette.datastructures import Headers
 
@@ -60,6 +61,27 @@ class Uploads(unittest.TestCase):
         self.assertEqual(self.refused(pdf(1), "image/jpeg"), 415)
         self.assertEqual(self.refused(b"%PDF-1.7 broken", "application/pdf"), 415)
         self.assertEqual(self.refused(b"GIF89a", "image/gif"), 415)
+
+    def test_images(self):
+        def png(width, height):
+            out = io.BytesIO()
+            Image.new("1", (width, height)).save(out, "PNG")
+            return out.getvalue()
+
+        self.assertEqual(app.load(upload(png(30, 20), "image/png"), app.IMAGES)[2], "image/png")
+        self.assertEqual(self.refused(png(9000, 9000), "image/png"), 415)
+        self.assertEqual(self.refused(png(30, 20)[:40], "image/png"), 415)
+
+
+class Plates(unittest.TestCase):
+    def read(self, *plates):
+        readings = [{"plate": plate, "type": "car", "colour": "red", "several": False} for plate in plates]
+        return app.sarvam_api.agree(*readings)["plate"]
+
+    def test_only_a_repeated_plate_is_kept(self):
+        self.assertEqual(self.read("KA-01 AB 1234", "KA01AB1234"), "KA-01 AB 1234")
+        self.assertEqual(self.read("KA-01 AB 1234", "KA01A81234"), "")
+        self.assertEqual(self.read("", "KA01AB1234"), "")
 
 
 if __name__ == "__main__":

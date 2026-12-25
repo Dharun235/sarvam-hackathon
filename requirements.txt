@@ -3,3 +3,4 @@ fastapi==0.168.5
 uvicorn==0.58.0
 python-multipart==0.0.37
 pypdf==7.4.2
+pillow==13.0.0

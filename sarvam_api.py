@@ -1,13 +1,16 @@
 """All calls to Sarvam. Models read, listen, translate and speak; checks.py decides."""
 
 import base64
+import io
 import json
 import time
 from concurrent.futures import ThreadPoolExecutor
 
+from PIL import Image
 from sarvamai import SarvamAI
+from sarvamai.errors import TooManyRequestsError
 
-from checks import REASONS
+from checks import REASONS, normalise_plate
 
 VEHICLE_TYPES = ["scooter", "motorcycle", "car", "auto rickshaw", "van", "bus", "truck", "tractor", "unknown"]
 COLOURS = ["black", "white", "grey", "red", "blue", "green", "yellow", "orange", "brown", "unknown"]
@@ -77,23 +80,54 @@ def read_challan(name, data, content_type):
 
 
 def ask_glm(content, schema):
-    """Ask GLM-5.3 Flash and return its answer as a dict in the shape of schema."""
-    response = client.chat.completions_v2(
-        model="glm5.3-flash",
-        messages=[{"role": "user", "content": content}],
-        response_format={
-            "type": "json_schema",
-            "json_schema": {"name": "answer", "strict": True, "schema": schema},
-        },
-        reasoning_effort="low",
-        temperature=0,
-        max_tokens=8000,
-    )
-    return json.loads(response.choices[0].message.content)
+    """Ask GLM-5.3 Flash and return its answer as a dict in the shape of schema. Waits if we ask too fast."""
+    for wait in (2, 4, 8, None):
+        try:
+            response = client.chat.completions_v2(
+                model="glm5.3-flash",
+                messages=[{"role": "user", "content": content}],
+                response_format={
+                    "type": "json_schema",
+                    "json_schema": {"name": "answer", "strict": True, "schema": schema},
+                },
+                reasoning_effort="low",
+                temperature=0,
+                max_tokens=8000,
+            )
+            return json.loads(response.choices[0].message.content)
+        except TooManyRequestsError:
+            if wait is None:
+                raise
+            time.sleep(wait)
+
+
+def enlarge(data):
+    """Return the photo 1.5 times as large, as JPEG."""
+    image = Image.open(io.BytesIO(data)).convert("RGB")
+    out = io.BytesIO()
+    image.resize((image.width * 3 // 2, image.height * 3 // 2), Image.Resampling.LANCZOS).save(out, "JPEG", quality=90)
+    return out.getvalue()
+
+
+def agree(first, second):
+    """Keep the plate only if both readings of the photo gave the same one."""
+    same = normalise_plate(first["plate"]) == normalise_plate(second["plate"])
+    return {**first, "plate": first["plate"] if same else "", "several": first["several"] or second["several"]}
 
 
 def read_vehicle(data, content_type):
-    """Read plate, type and colour from one photo. Each photo is read alone, so neither biases the other."""
+    """Read plate, type and colour from one photo. Each photo is read alone, so neither biases the other.
+
+    On a blurred plate the model guesses instead of saying it cannot read it. The guess changes with the
+    size of the photo and a real reading does not, so the photo is read at two sizes.
+    """
+    with ThreadPoolExecutor(2) as pool:
+        larger = pool.submit(lambda: look(enlarge(data), "image/jpeg"))
+        return agree(look(data, content_type), larger.result())
+
+
+def look(data, content_type):
+    """Read one photo once."""
     image = f"data:{content_type};base64,{base64.b64encode(data).decode()}"
     return ask_glm(
         [{"type": "text", "text": VEHICLE_PROMPT}, {"type": "image_url", "image_url": {"url": image}}],
