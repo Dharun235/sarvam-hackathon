@@ -6,7 +6,7 @@ const TYPES = ["scooter", "motorcycle", "car", "auto rickshaw", "van", "bus", "t
 const COLOURS = ["black", "white", "grey", "red", "blue", "green", "yellow", "orange", "brown", "unknown"];
 const DETAILS = { plate: "Vehicle number on the challan", number: "Challan number", offence: "Offence", place: "Place", issue_date: "Date of issue", amount: "Amount in rupees" };
 const VERDICTS = {
-  likely_wrong: ["This looks wrong", "bad"], can_contest: ["You can contest this", "bad"], look_closer: ["Look closer", "wait"],
+  likely_wrong: ["This looks wrong", "bad"], can_contest: ["You can object to this", "bad"], look_closer: ["Look closer", "wait"],
   need_proof: ["You need proof", "wait"], unclear: ["Not clear yet", "wait"], looks_correct: ["This looks correct", "good"],
 };
 const RESULTS = { match: "Same", mismatch: "Different", close: "Almost the same", unknown: "Cannot tell" };
@@ -21,7 +21,7 @@ const SAY = {
 };
 // TEXT END
 const files = {};
-let words = {}, facts = null, lastChecks = {}, pending = {}, recorder = null;
+let words = {}, facts = null, answer = null, pending = {}, recorder = null;
 
 const t = (english) => words[$("language").value]?.[english] || english;
 
@@ -35,6 +35,7 @@ function showLanguage() {
   $("typed").setAttribute("aria-label", t(SAY.ask));
   $("translate").hidden = $("language").value === "en-IN";
   if (facts) drawFacts();
+  if (answer) drawAnswer();
 }
 
 function setText(el, english) {
@@ -50,16 +51,16 @@ function show(...steps) {
   window.scrollTo(0, 0);
 }
 
-function fail(message) {
-  $("error").textContent = message;
+function fail(english) {
+  setText($("error"), english);
   $("error").hidden = false;
   $("error").scrollIntoView({ block: "center" });
 }
 
 function busy(text) {
   $("status").hidden = !text;
-  $("status").textContent = text || "";
-  document.querySelectorAll("button, #language").forEach((b) => (b.disabled = Boolean(text)));
+  setText($("status"), text || "");
+  document.querySelectorAll("button").forEach((b) => (b.disabled = Boolean(text)));
   $("read").disabled = Boolean(text) || !(files.challan && files.mine);
 }
 
@@ -71,10 +72,10 @@ async function post(url, fields, message) {
     for (const [key, value] of Object.entries(fields)) if (value) body.append(key, value);
     const response = await fetch(url, { method: "POST", body });
     const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(typeof data.detail === "string" ? t(data.detail) : t(SAY.failed));
+    if (!response.ok) throw new Error(typeof data.detail === "string" ? data.detail : SAY.failed);
     return data;
   } catch (error) {
-    fail(error instanceof TypeError ? t(SAY.offline) : error.message);
+    fail(error instanceof TypeError ? SAY.offline : error.message);
     return null;
   } finally {
     busy("");
@@ -109,7 +110,7 @@ async function setFile(slot, file) {
         image.hidden = false;
       }
     } catch {
-      fail(t(SAY.badPhoto));
+      fail(SAY.badPhoto);
     }
   }
   busy("");
@@ -168,8 +169,8 @@ function plateRow(label, plate, other) {
   return row;
 }
 
-function showAnswer(answer) {
-  lastChecks = Object.fromEntries(answer.checks.map((check) => [check.id, check.result]));
+// Draw the answer in the chosen language. Runs again when the language changes.
+function drawAnswer() {
   const [title, tone] = VERDICTS[answer.verdict];
   const heading = document.createElement("h2");
   heading.className = `verdict ${tone}`;
@@ -189,18 +190,35 @@ function showAnswer(answer) {
     item.append(result);
     return item;
   }));
-
-  $("reply").textContent = answer.reply;
+  $("reply").textContent = answer.reply.map(t).join(" ").replace("{days}", answer.days);
   $("heard").textContent = answer.heard ? `${t(SAY.heard)} ${answer.heard}` : "";
-  $("voice").hidden = !answer.audio;
-  if (answer.audio) {
-    $("voice").src = `data:audio/mpeg;base64,${answer.audio}`;
-    $("voice").play().catch(() => {}); // Some phones block autoplay. The controls stay visible.
-  }
+  $("letter-local").hidden = true; // It was in the language before.
+  sayReply();
+}
+
+// The voice comes after the text, so the rider never waits for it. Without it the text still says everything.
+async function sayReply() {
+  const spoken = answer, language = $("language").value;
+  $("voice").pause();
+  $("voice").hidden = true;
+  const body = new FormData();
+  for (const sentence of spoken.reply) body.append("reply", sentence);
+  body.append("language", language);
+  body.append("days", spoken.days ?? 0);
+  const response = await fetch("/api/speak", { method: "POST", body }).catch(() => null);
+  if (!response?.ok) return;
+  const { audio } = await response.json();
+  if (answer !== spoken || $("language").value !== language || recorder) return; // Too late: things moved on.
+  $("voice").src = `data:audio/mpeg;base64,${audio}`;
+  $("voice").hidden = false;
+  $("voice").play().catch(() => {}); // Some phones block autoplay. The controls stay visible.
+}
+
+function showAnswer() {
+  drawAnswer();
   $("zoomed").hidden = $("same").hidden = answer.verdict !== "look_closer";
   $("letter-box").hidden = !answer.letter;
   $("letter").value = answer.letter;
-  $("letter-local").hidden = true;
 
   askFirst();
   $("typed").value = "";
@@ -215,8 +233,8 @@ function showAnswer(answer) {
 
 async function decide(said = {}) {
   $("voice").pause();
-  const answer = await post("/api/decide", { facts: JSON.stringify(facts), language: $("language").value, ...pending, ...said }, t(SAY.checking));
-  if (answer) showAnswer(answer);
+  const result = await post("/api/decide", { facts: JSON.stringify(facts), language: $("language").value, ...pending, ...said }, SAY.checking);
+  if (result) { answer = result; showAnswer(); }
 }
 
 async function record() {
@@ -225,7 +243,7 @@ async function record() {
   try {
     stream = await navigator.mediaDevices.getUserMedia({ audio: true });
   } catch {
-    return fail(t(SAY.noMic));
+    return fail(SAY.noMic);
   }
   $("voice").pause();
   const chunks = [];
@@ -257,8 +275,9 @@ document.querySelectorAll("[data-sample]").forEach((button) => button.addEventLi
 }));
 
 $("read").addEventListener("click", async () => {
-  const result = await post("/api/read", files, t(SAY.reading));
+  const result = await post("/api/read", files, SAY.reading);
   if (!result) return;
+  answer = null;
   facts = result.facts;
   askFirst();
   drawFacts();
@@ -271,8 +290,9 @@ $("send-text").addEventListener("click", () => $("typed").value.trim() && decide
 $("zoomed").addEventListener("click", () => { facts.zoomed_in = true; decide(); });
 $("same").addEventListener("click", () => {
   // Our reading was wrong, so use the rider's own number for whichever plate nearly matched.
-  if (lastChecks.challan_plate === "close") facts.challan.plate = facts.mine.plate;
-  if (lastChecks.photo_plate === "close") facts.photo.plate = facts.mine.plate;
+  const close = answer.checks.filter((check) => check.result === "close").map((check) => check.id);
+  if (close.includes("challan_plate")) facts.challan.plate = facts.mine.plate;
+  if (close.includes("photo_plate")) facts.photo.plate = facts.mine.plate;
   decide();
 });
 $("copy").addEventListener("click", async () => {
@@ -281,19 +301,21 @@ $("copy").addEventListener("click", async () => {
   setTimeout(() => setText($("copy"), SAY.copy), 2000);
 });
 $("translate").addEventListener("click", async () => {
-  const result = await post("/api/letter-in", { letter: $("letter").value, language: $("language").value }, t(SAY.translating));
-  if (result) { $("letter-local").textContent = result.letter; $("letter-local").hidden = false; }
+  const language = $("language").value;
+  const result = await post("/api/letter-in", { letter: $("letter").value, language }, SAY.translating);
+  if (result && $("language").value === language) { $("letter-local").textContent = result.letter; $("letter-local").hidden = false; }
 });
 $("facts-ok").addEventListener("click", () => show("speak"));
 $("back").addEventListener("click", () => show("photos"));
 $("again").addEventListener("click", async () => {
   $("voice").pause();
   for (const slot of ["challan", "offence", "mine"]) { $(slot).value = ""; await setFile(slot, null); }
-  facts = null;
+  facts = answer = null;
   show("photos");
 });
 $("language").addEventListener("change", () => { localStorage.setItem("language", $("language").value); showLanguage(); });
 
 $("hero-plates").append(plateRow("", "TN00A81234", "TN00AB1234"), plateRow("", "TN00AB1234", "TN00AB1234"));
-$("language").value = localStorage.getItem("language") || "ta-IN";
+const phone = [...$("language").options].find((option) => navigator.language.startsWith(option.value.slice(0, 2)));
+$("language").value = localStorage.getItem("language") || phone?.value || "en-IN";
 fetch("i18n.json").then((r) => r.json()).then((table) => { words = table; }).finally(showLanguage);

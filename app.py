@@ -30,7 +30,7 @@ DOCUMENTS = IMAGES | {"application/pdf": b"%PDF"}
 INDIA = ZoneInfo("Asia/Kolkata")
 
 # Rough highest cost of one request in rupees. Together they keep strangers from using up the Sarvam credit.
-READ_COST, ANSWER_COST, COST_PER_LETTER_CHARACTER = 3, 1.5, 0.002
+READ_COST, ANSWER_COST, SPEECH_COST, COST_PER_LETTER_CHARACTER = 3, 0.5, 1, 0.002
 DAILY_RUPEES = float(os.environ.get("DAILY_RUPEES", 150))
 PERSON_RUPEES = float(os.environ.get("PERSON_RUPEES", 40))
 WORDS = json.loads((Path(__file__).parent / "static" / "i18n.json").read_text())
@@ -153,24 +153,33 @@ def decide(
     reason = reason or None
 
     verdict, why = checks.decide(facts, reason, has_proof)
-    sentences = checks.spoken_reply(verdict, why, reason, has_proof, days)
-    table = WORDS.get(language, {})  # Empty for English.
-    reply = " ".join(table.get(sentence, sentence) for sentence in sentences).replace("{days}", str(days))
-    try:
-        speech = sarvam_api.speak(reply, language)
-    except ApiError as error:  # The verdict is still useful as text.
-        print("Speech failed", error.status_code, error.body)
-        speech = None
     return {
         "verdict": verdict,
         "checks": rows,
         "heard": heard,
         "statement": statement,
         "reason": reason,
-        "reply": reply,
-        "audio": speech,
+        "reply": checks.spoken_reply(verdict, why, reason, has_proof, days),
+        "days": days,
         "letter": checks.write_letter(facts, verdict, reason, statement),
     }
+
+
+@app.post("/api/speak")
+def speak(
+    request: Request,
+    reply: Annotated[list[str], Form(max_length=5)],
+    language: Annotated[str, Form()],
+    days: Annotated[int, Form()] = 0,
+):
+    """Say a reply from /api/decide. Only our own sentences are allowed, so nobody can use this as a free voice."""
+    check_language(language)
+    if not checks.SENTENCES.issuperset(reply):
+        raise HTTPException(422, "Something went wrong. Please try again.")
+    spend(SPEECH_COST, request)
+    table = WORDS.get(language, {})  # Empty for English.
+    text = " ".join(table.get(sentence, sentence) for sentence in reply).replace("{days}", str(days))
+    return {"audio": sarvam_api.speak(text, language)}
 
 
 @app.post("/api/letter-in")

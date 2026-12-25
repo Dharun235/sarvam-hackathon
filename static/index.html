@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Challan checker</title>
+<title data-t>Challan checker</title>
 <meta name="description" content="Check whether a traffic challan is really yours, by photo and voice, in 10 Indian languages and English.">
 <meta name="theme-color" content="#ffc800">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23ffc800'/><rect x='3' y='10' width='26' height='12' rx='2' fill='white' stroke='black' stroke-width='2'/><rect x='17' y='13' width='6' height='6' fill='%23c4161c'/></svg>">
@@ -72,9 +72,9 @@
     <button id="zoomed" class="main" hidden data-t>I zoomed in. The numbers are different.</button>
     <button id="same" hidden data-t>I zoomed in. The numbers are the same.</button>
     <div id="letter-box" hidden>
-      <h2 data-t>Your letter</h2>
+      <h2 id="letter-title" data-t>Your letter</h2>
       <p data-t>Read it, fix any mistake and add your name.</p>
-      <textarea id="letter" rows="20" lang="en" aria-label="Letter"></textarea>
+      <textarea id="letter" rows="20" lang="en" aria-labelledby="letter-title"></textarea>
       <button id="copy" class="main" data-t>Copy the letter</button>
       <button id="translate" data-t>Show it in my language</button>
       <p id="letter-local" hidden></p>

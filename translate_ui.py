@@ -27,11 +27,13 @@ NAMES = {
     "pa-IN": "Punjabi (Gurmukhi)",
     "od-IN": "Odia",
 }
+KEEP = {"days", "Form", "FIR", "CCTV", "PDF", "JPG", "PNG", "MB", "Sarvam", "AI"}
 PROMPT = """Translate the words of a phone web page into {language}. The page helps vehicle owners in India
 check whether a traffic fine (challan) sent to them is wrong. Use simple, polite, everyday {language} in its own
 script, the way a helpful person speaks. Keep words people use anyway, such as challan, photo and number plate,
 written in the {language} script. Keep the exact meaning. Buttons stay short.
-Keep {{days}}, Form 29, FIR and CCTV as they are.
+Never leave an English word in English letters. Only {{days}}, Form 29, FIR, CCTV, PDF, JPG, PNG, MB and Sarvam AI stay
+as they are.
 Each value in your reply translates the English text that has the same key."""
 
 
@@ -48,8 +50,13 @@ def page_strings():
 
 
 def usable(text, words):
-    """Return True if words are in an Indian script and kept the {days} slot."""
-    return bool(re.search(r"[\u0900-\u0D7F]", words)) and ("{days}" in text) == ("{days}" in words)
+    """Return True if words are in an Indian script, without stray English, and kept the {days} slot."""
+    english = set(re.findall(r"[A-Za-z]+", words)) - KEEP
+    return (
+        bool(re.search(r"[\u0900-\u0D7F]", words))
+        and not english
+        and ("{days}" in text) == ("{days}" in words)
+    )
 
 
 def translate_block(job):
@@ -73,7 +80,9 @@ if __name__ == "__main__":
     strings = page_strings()
     target = STATIC / "i18n.json"
     old = json.loads(target.read_text()) if target.exists() else {}
-    table = {code: {s: w for s, w in old.get(code, {}).items() if s in strings} for code in NAMES}
+    table = {
+        code: {s: w for s, w in old.get(code, {}).items() if s in strings and usable(s, w)} for code in NAMES
+    }
     jobs = []
     for code in NAMES:
         missing = [text for text in strings if text not in table[code]]

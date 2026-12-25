@@ -60,18 +60,20 @@ SAY = {
     "wrong": "This challan looks wrong.",
     "letter": "Your letter is ready. Check it before you send it.",
     "zoom": "Zoom in on the offence photo. Is the number there really different from yours?",
-    "contest": "You can contest this challan.",
+    "contest": "You can object to this challan.",
     "correct": "This challan looks correct.",
     "pay": "It is best to pay it on the official website.",
     "again": "Please tell me again what is wrong with this challan.",
-    "days": "Days left to contest: {days}.",
-    "late": "The 45 days to contest seem to be over. Ask the traffic police office first.",
+    "days": "Days left to object: {days}.",
+    "late": "The 45 days to object seem to be over. Ask the traffic police office first.",
 }
 ASK = {reason: f"Do you have {text['proof']}?" for reason, text in REASONS.items()}
 FIND = {
     reason: f"Without proof this is hard to win. First try to get {text['proof']}."
     for reason, text in REASONS.items()
 }
+
+SENTENCES = {sentence for table in (WHY, SAY, ASK, FIND) for sentence in table.values()}
 
 
 def normalise_plate(text):
