@@ -250,6 +250,7 @@ function showAnswer() {
   $("letter").value = answer.letter;
 
   askFirst();
+  $("silent").hidden = !answer.heard; // Already done if the rider said nothing.
   $("typed").value = "";
   if (answer.verdict === "need_proof") {
     pending = { reason: answer.reason, statement: answer.statement };

@@ -127,7 +127,9 @@
   "Not legal advice": "यह कानूनी सलाह नहीं है",
   "Close": "बंद करें",
   "Same number, different colour": "एक ही नंबर, अलग रंग",
-  "Type the number": "नंबर लिखें"
+  "Type the number": "नंबर लिखें",
+  "The number is the same, but the colour is different. Someone may have copied your number plate.": "नंबर तो वही है, लेकिन रंग अलग है। हो सकता है किसी ने आपकी नंबर प्लेट कॉपी की हो।",
+  "Tell me what happened.": "बताइए क्या हुआ।"
  },
  "ta-IN": {
   "Is this challan really yours?": "இந்த சலான் உண்மையாக உங்களுடையதா?",
@@ -257,7 +259,9 @@
   "Not legal advice": "இது சட்ட ஆலோசனை அல்ல",
   "Close": "மூடு",
   "Same number, different colour": "ஒரே எண், வெவ்வேறு நிறம்",
-  "Type the number": "எண் எழுதுக"
+  "Type the number": "எண் எழுதுக",
+  "The number is the same, but the colour is different. Someone may have copied your number plate.": "எண் ஒன்றுதான், ஆனால் நிறம் வேறு. யாரோ உங்கள் நம்பர் பிளேட்டை நகலெடுத்திருக்கலாம்.",
+  "Tell me what happened.": "என்ன நடந்தது என்று சொல்லுங்கள்."
  },
  "te-IN": {
   "Is this challan really yours?": "ఈ చలాన్ నిజంగా మీదేనా?",
@@ -387,7 +391,9 @@
   "Not legal advice": "ఇది చట్టపరమైన సలహా కాదు",
   "Close": "మూసివేయి",
   "Same number, different colour": "అదే నంబర్, వేరే రంగు",
-  "Type the number": "నంబర్ టైప్ చేయండి"
+  "Type the number": "నంబర్ టైప్ చేయండి",
+  "The number is the same, but the colour is different. Someone may have copied your number plate.": "నంబర్ ఒకటే ఉంది, కానీ రంగు వేరుగా ఉంది. ఎవరో మీ నంబర్ ప్లేట్‌ని కాపీ చేసి ఉండవచ్చు.",
+  "Tell me what happened.": "ఏం జరిగిందో చెప్పండి."
  },
  "kn-IN": {
   "Is this challan really yours?": "ಈ ಚಲಾನ್ ನಿಜವಾಗಿಯೂ ನಿಮ್ಮದೇ?",
@@ -517,7 +523,9 @@
   "Not legal advice": "ಇದು ಕಾನೂನು ಸಲಹೆಯಲ್ಲ",
   "Close": "ಮುಚ್ಚಿ",
   "Same number, different colour": "ಒಂದೇ ಸಂಖ್ಯೆ, ಬೇರೆ ಬಣ್ಣ",
-  "Type the number": "ಸಂಖ್ಯೆಯನ್ನು ಟೈಪ್ ಮಾಡಿ"
+  "Type the number": "ಸಂಖ್ಯೆಯನ್ನು ಟೈಪ್ ಮಾಡಿ",
+  "The number is the same, but the colour is different. Someone may have copied your number plate.": "ಸಂಖ್ಯೆ ಒಂದೇ ಇದೆ, ಆದರೆ ಬಣ್ಣ ಬೇರೆ ಇದೆ. ಯಾರೋ ನಿಮ್ಮ ನಂಬರ್ ಪ್ಲೇಟ್ ಅನ್ನು ನಕಲು ಮಾಡಿರಬಹುದು.",
+  "Tell me what happened.": "ಏನಾಗಿದೆ ಎಂದು ಹೇಳಿ."
  },
  "ml-IN": {
   "Is this challan really yours?": "ഈ ചലൻ ശരിക്കും നിങ്ങളുടേതാണോ?",
@@ -647,7 +655,9 @@
   "Not legal advice": "ഇത് നിയമപരമായ ഉപദേശമല്ല",
   "Close": "അടയ്ക്കുക",
   "Same number, different colour": "ഒരേ നമ്പർ, വ്യത്യസ്ത നിറം",
-  "Type the number": "നമ്പർ ടൈപ്പ് ചെയ്യുക"
+  "Type the number": "നമ്പർ ടൈപ്പ് ചെയ്യുക",
+  "The number is the same, but the colour is different. Someone may have copied your number plate.": "നമ്പർ ഒന്നുതന്നെയാണ്, പക്ഷേ നിറം വ്യത്യസ്തമാണ്. ആരെങ്കിലും നിങ്ങളുടെ നമ്പർ പ്ലേറ്റ് പകർത്തിയാകാം.",
+  "Tell me what happened.": "എന്താണ് സംഭവിച്ചതെന്ന് പറയൂ."
  },
  "mr-IN": {
   "Is this challan really yours?": "हा चलान खरोक्च तुमचा आहे का?",
@@ -777,7 +787,9 @@
   "Not legal advice": "हे कायदेशीर सल्ला नाही",
   "Close": "बंद करा",
   "Same number, different colour": "तोच नंबर, वेगळा रंग",
-  "Type the number": "क्रमांक टाइप करा"
+  "Type the number": "क्रमांक टाइप करा",
+  "The number is the same, but the colour is different. Someone may have copied your number plate.": "नंबर तसाच आहे, पण रंग वेगळा आहे. कोणी तुमचा नंबर प्लेट कॉपी केला असावा.",
+  "Tell me what happened.": "काय झालं ते सांगा."
  },
  "bn-IN": {
   "Is this challan really yours?": "এই চালানটা কি সত্যিই আপনার?",
@@ -907,7 +919,9 @@
   "Not legal advice": "এটা আইনি পরামর্শ নয়",
   "Close": "বন্ধ করুন",
   "Same number, different colour": "একই নম্বর, ভিন্ন রঙ",
-  "Type the number": "নম্বরটি লিখুন"
+  "Type the number": "নম্বরটি লিখুন",
+  "The number is the same, but the colour is different. Someone may have copied your number plate.": "নম্বরটা একই, কিন্তু রংটা আলাদা। কেউ হয়তো আপনার নম্বর প্লেট নকল করেছে।",
+  "Tell me what happened.": "কী হয়েছে বলুন।"
  },
  "gu-IN": {
   "Is this challan really yours?": "શું આ ચલણ ખરેખર તમારું છે?",
@@ -1037,7 +1051,9 @@
   "Not legal advice": "કાનૂની સલાહ નથી",
   "Close": "બંધ કરો",
   "Same number, different colour": "એક જ નંબર, અલગ રંગ",
-  "Type the number": "નંબર લખો"
+  "Type the number": "નંબર લખો",
+  "The number is the same, but the colour is different. Someone may have copied your number plate.": "નંબર તો એ જ છે, પણ રંગ અલગ છે. કોઈએ તમારો નંબર પ્લેટ કોપી કર્યો હોઈ શકે છે.",
+  "Tell me what happened.": "મને કહો શું થયું."
  },
  "pa-IN": {
   "Is this challan really yours?": "ਕੀ ਇਹ ਚਲਾਨ ਸੱਚਮੁੱਚ ਤੁਹਾਡਾ ਹੈ?",
@@ -1167,7 +1183,9 @@
   "Not legal advice": "ਕਾਨੂੰਨੀ ਸਲਾਹ ਨਹੀਂ ਹੈ",
   "Close": "ਬੰਦ ਕਰੋ",
   "Same number, different colour": "ਉਹੀ ਨੰਬਰ, ਵੱਖਰਾ ਰੰਗ",
-  "Type the number": "ਨੰਬਰ ਲਿਖੋ"
+  "Type the number": "ਨੰਬਰ ਲਿਖੋ",
+  "The number is the same, but the colour is different. Someone may have copied your number plate.": "ਨੰਬਰ ਤਾਂ ਉਹੀ ਹੈ, ਪਰ ਰੰਗ ਵੱਖਰਾ ਹੈ। ਕਿਸੇ ਨੇ ਤੁਹਾਡਾ ਨੰਬਰ ਪਲੇਟ ਕਾਪੀ ਕੀਤਾ ਹੋ ਸਕਦਾ ਹੈ।",
+  "Tell me what happened.": "ਮੈਨੂੰ ਦੱਸੋ ਕੀ ਹੋਇਆ।"
  },
  "od-IN": {
   "Is this challan really yours?": "ଏହି ଚାଲାନ୍ ଆସେ ତ ଆପଣଙ୍କର?",
@@ -1297,6 +1315,8 @@
   "Not legal advice": "ଏହା ଆଇନଗତ ପରାମର୍ଶ ନୁହେଁ",
   "Close": "ବନ୍ଦ କରନ୍ତୁ",
   "Same number, different colour": "ସମାନ ନମ୍ବର, ଅଲଗା ରଙ୍ଗ",
-  "Type the number": "ନମ୍ବର ଟାଇପ୍ କରନ୍ତୁ"
+  "Type the number": "ନମ୍ବର ଟାଇପ୍ କରନ୍ତୁ",
+  "The number is the same, but the colour is different. Someone may have copied your number plate.": "ନମ୍ବର ତ ସହି, କିନ୍ତୁ ରଙ୍ଗ ଅଲଗା। କେହି ଆପଣଙ୍କ ନମ୍ବର ପ୍ଲେଟ କପି କରିଥିବା ହୋଇପାରେ।",
+  "Tell me what happened.": "କଣ ହେଲା କହନ୍ତୁ।"
  }
 }

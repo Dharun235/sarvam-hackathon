@@ -56,7 +56,7 @@ select, input:not([type=file]), textarea { width: 100%; min-height: 42px; paddin
 #vehicles .field { margin: 0; }
 #vehicles select { padding: 5px 4px; font-size: 14px; }
 #vehicles input { border: 2px solid var(--black); font-weight: 700; text-transform: uppercase; font-stretch: 85%; }
-#vehicles input:placeholder-shown { border-color: var(--red); background: #fdeceb; }
+#vehicles :is(input:placeholder-shown, select:has([value=unknown]:checked)) { border-color: var(--red); background: #fdeceb; }
 #vehicles input::placeholder { color: var(--red); opacity: 1; font-size: 12px; font-weight: 600; text-transform: none; }
 #vehicles input:placeholder-shown { padding: 5px 4px; }
 

@@ -33,8 +33,8 @@ using only facts you saw on screen and could correct.
 | Speak the answer | Bulbul v4 Flash |
 
 - If two plates differ only in lookalike characters, such as 8 and B, the page shows you the photo and asks. It does not blame the camera for its own reading mistake.
-- A vision model guesses when a plate is blurred. So each photo is read at two sizes, and a plate counts only if both readings agree. Otherwise you type it.
-- Colour alone never makes a challan "wrong", because night photos and repainting change it.
+- A vision model guesses when a plate is blurred. So each photo is read at two sizes, and a plate counts only if both readings agree. Otherwise you type the number and pick the vehicle type.
+- Colour alone never makes a challan "wrong", because night photos and repainting change it. If only the colour differs, the page asks what happened, since the plate may be a copy.
 - If Prism is less than 50% sure of your reason, the page asks again.
 - Every spoken sentence is fixed text, translated once and stored in `static/i18n.json`.
 
@@ -58,8 +58,8 @@ uv run --env-file .env python eval_reasons.py    # does Prism find the reason? u
 uv run --env-file .env python eval_plates.py photos/   # are plates read or guessed? uses the API
 ```
 
-`eval_reasons.py` uses made-up Tamil and Hindi sentences. On the 16 written after the prompt was final:
-14 right, 1 wrong, 1 "not sure" (25 December 2026). That set is small.
+`eval_reasons.py` uses made-up Tamil, Hindi and English sentences (25 December 2026). On the 27 used to word the
+prompt: 26 right, 1 wrong. On the 16 kept apart: 15 right, 1 wrong. Both sets are small.
 
 `eval_plates.py` makes small, blurred copies of your own photos. On 60 copies of 2 real scooter photos, one reading
 gave 24 wrong plates. Two readings that agree gave none: 31 plates were right and 29 were left for the rider to type

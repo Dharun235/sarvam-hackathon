@@ -54,6 +54,7 @@ WHY = {
     "needs_proof": "The photo alone does not decide this. You need proof.",
     "not_clear": "I did not understand the reason.",
     "same_plate": "The number plate in the offence photo is the same as yours.",
+    "colour": "The number is the same, but the colour is different. Someone may have copied your number plate.",
     "no_plate": "The number plate in the offence photo cannot be read.",
 }
 SAY = {
@@ -64,6 +65,7 @@ SAY = {
     "correct": "This challan looks correct.",
     "pay": "It is best to pay it on the official website.",
     "again": "Please tell me again what is wrong with this challan.",
+    "explain": "Tell me what happened.",
     "days": "Days left to object: {days}.",
     "late": "The 45 days to object seem to be over. Ask the traffic police office first.",
 }
@@ -168,6 +170,8 @@ def decide(facts, reason=None, has_proof=None):
         return ("can_contest", WHY["has_proof"]) if has_proof else ("need_proof", WHY["needs_proof"])
     if reason == "not_clear":
         return "unclear", WHY["not_clear"]
+    if results["photo_plate"] == "match" and results["colour"] == "mismatch":
+        return "unclear", WHY["colour"]  # Repainted, badly lit or a copied plate: only the rider knows.
     if results["photo_plate"] == "match":
         return "looks_correct", WHY["same_plate"]
     return "unclear", WHY["no_plate"]
@@ -186,7 +190,7 @@ def spoken_reply(verdict, why, reason, has_proof, days):
     elif verdict == "need_proof":
         reply = [FIND[reason]] if has_proof is False else [why, ASK[reason]]
     else:
-        reply = [why, SAY["again"]]
+        reply = [why, SAY["again" if reason else "explain"]]
     if days is not None:
         reply.append(SAY["days"] if days >= 0 else SAY["late"])
     return reply
@@ -204,8 +208,8 @@ def write_letter(facts, verdict, reason, statement):
     }
     challan, attach = facts["challan"], ["Copy of the challan"]
     wrong = [row for row in run_checks(facts) if row["result"] == "mismatch"]
-    # Colour is weak evidence on its own (night photos, repainting), so it only supports the others.
-    if [row["id"] for row in wrong] == ["colour"]:
+    # Colour is weak evidence on its own (night photos, repainting), so it only supports another ground.
+    if [row["id"] for row in wrong] == ["colour"] and reason not in ("stolen_or_cloned", "not_my_vehicle"):
         wrong = []
     grounds = [wording[row["id"]].format(**row) for row in wrong]
     if grounds:

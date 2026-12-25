@@ -69,7 +69,8 @@ class Verdicts(unittest.TestCase):
             ({"photo_type": "truck"}, None, None, "likely_wrong"),
             ({"photo_plate": "TN0OAB1234"}, "sold", True, "look_closer"),
             ({"photo_type": "motorcycle"}, None, None, "looks_correct"),
-            ({"photo_colour": "black"}, None, None, "looks_correct"),
+            ({"photo_colour": "black"}, None, None, "unclear"),
+            ({"photo_colour": "unknown"}, None, None, "looks_correct"),
             ({"photo_plate": ""}, None, None, "unclear"),
             ({"photo_plate": ""}, "elsewhere", None, "need_proof"),
             ({}, "sold", False, "need_proof"),
@@ -104,6 +105,14 @@ class Letters(unittest.TestCase):
     def test_every_reason_has_a_letter(self):
         for reason, text in checks.REASONS.items():
             self.assertIn(text["letter"], checks.write_letter(FACTS, "can_contest", reason, "It is wrong."))
+
+
+class ColourInLetter(unittest.TestCase):
+    def test_colour_only_supports_a_different_vehicle(self):
+        grey = facts(photo_colour="grey")
+        line = "looks grey. Mine is red."
+        self.assertIn(line, checks.write_letter(grey, "can_contest", "stolen_or_cloned", ""))
+        self.assertNotIn(line, checks.write_letter(grey, "can_contest", "elsewhere", ""))
 
 
 class Replies(unittest.TestCase):

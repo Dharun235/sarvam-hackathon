@@ -83,6 +83,16 @@ class Plates(unittest.TestCase):
         self.assertEqual(self.read("KA-01 AB 1234", "KA01A81234"), "")
         self.assertEqual(self.read("", "KA01AB1234"), "")
 
+    def test_type_needs_a_confirmed_plate(self):
+        def kind(plate, first, second):
+            reading = {"plate": plate, "colour": "red", "several": False}
+            return app.sarvam_api.agree({**reading, "type": first}, {**reading, "type": second})["type"]
+
+        self.assertEqual(kind("KA01AB1234", "truck", "truck"), "truck")
+        self.assertEqual(kind("KA01AB1234", "scooter", "motorcycle"), "scooter")
+        self.assertEqual(kind("KA01AB1234", "truck", "car"), "unknown")
+        self.assertEqual(kind("", "car", "car"), "unknown")
+
 
 if __name__ == "__main__":
     unittest.main()

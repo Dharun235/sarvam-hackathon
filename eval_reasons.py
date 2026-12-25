@@ -1,4 +1,4 @@
-"""Measure how well Prism finds the rider's reason in made-up Tamil and Hindi statements.
+"""Measure how well Prism finds the rider's reason in made-up Tamil, Hindi and English statements.
 
 TUNING was used to word the options in sarvam_api.understand. FRESH was written afterwards.
 
@@ -28,6 +28,17 @@ TUNING = [
     ("did_it", "hi-IN", "गलती मेरी थी, पर कुछ कम हो सकता है क्या?"),
     ("not_clear", "ta-IN", "இது என்ன ஆப்? எப்படி வேலை செய்யும்?"),
     ("not_clear", "hi-IN", "मुझे समझ नहीं आ रहा क्या करूँ।"),
+    # Short answers. A plain yes must never count as admitting the offence.
+    ("not_clear", "ta-IN", "ஆமாம்"),
+    ("not_clear", "hi-IN", "हाँ"),
+    ("not_clear", "en-IN", "Yes"),
+    ("not_clear", "en-IN", "No"),
+    ("not_clear", "en-IN", "Yes, I have the police complaint"),
+    ("not_clear", "en-IN", "I painted my scooter grey"),
+    ("stolen_or_cloned", "en-IN", "Someone copied my number plate"),
+    ("stolen_or_cloned", "en-IN", "My number plate was duplicated"),
+    ("stolen_or_cloned", "hi-IN", "मेरी नंबर प्लेट की नकल हुई है"),
+    ("did_it", "en-IN", "Yes, I was not wearing a helmet, sorry"),
 ]
 
 

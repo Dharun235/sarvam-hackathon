@@ -10,7 +10,7 @@ from PIL import Image
 from sarvamai import SarvamAI
 from sarvamai.errors import TooManyRequestsError
 
-from checks import REASONS, normalise_plate
+from checks import REASONS, compare_types, normalise_plate
 
 VEHICLE_TYPES = ["scooter", "motorcycle", "car", "auto rickshaw", "van", "bus", "truck", "tractor", "unknown"]
 COLOURS = ["black", "white", "grey", "red", "blue", "green", "yellow", "orange", "brown", "unknown"]
@@ -110,9 +110,18 @@ def enlarge(data):
 
 
 def agree(first, second):
-    """Keep the plate only if both readings of the photo gave the same one."""
-    same = normalise_plate(first["plate"]) == normalise_plate(second["plate"])
-    return {**first, "plate": first["plate"] if same else "", "several": first["several"] or second["several"]}
+    """Keep only what both readings of the photo confirm. The rider fills in the rest.
+
+    If the plate is not confirmed, the photo is too poor to trust the vehicle type either: on tiny copies
+    of a scooter, both readings once said "car".
+    """
+    sure = normalise_plate(first["plate"]) == normalise_plate(second["plate"]) != ""
+    return {
+        "plate": first["plate"] if sure else "",
+        "type": first["type"] if sure and compare_types(first["type"], second["type"]) != "mismatch" else "unknown",
+        "colour": first["colour"] if first["colour"] == second["colour"] else "unknown",
+        "several": first["several"] or second["several"],
+    }
 
 
 def read_vehicle(data, content_type):
@@ -199,22 +208,26 @@ def understand(statement, offence):
     statement stays in the rider's language, because Prism reads Indian languages directly.
     """
     options = {
-        "not_my_vehicle": "The photo shows a different vehicle from the one the rider owns",
+        "not_my_vehicle": "The photo shows a different vehicle, with a different number, from the one the rider owns",
         "elsewhere": "The rider owns the vehicle, but it was parked or somewhere else at that time",
         "sold": "The rider used to own the vehicle and has sold it or given it away",
-        "stolen_or_cloned": "The vehicle was stolen, or someone else is using a copy of its number plate",
+        "stolen_or_cloned": "The vehicle was stolen, or the rider's number plate was copied, duplicated or faked by someone else",
         "already_paid": "The rider has already paid this fine",
         "offence_not_shown": "The rider was driving but did not break the rule, for example they did wear a helmet",
-        "did_it": "The rider admits breaking the rule, or only wants to pay less",
-        "none": "None of these, or it is not clear",
+        "did_it": "The rider says in words that they broke the rule, or only wants to pay less",
+        "none": "None of these, or only yes, no or a greeting, or it is not clear",
     }
     answer = client.decisions.create(
         model="sarvam-prism",
-        state={"fined_for": offence, "rider_says": statement},
+        state={
+            "fined_for": offence,
+            "rider_was_asked": "What is wrong with this fine?",
+            "rider_says": statement,
+        },
         questions={
             "reason": {
                 "type": "choice",
-                "instructions": "What does the rider say about this traffic fine?",
+                "instructions": "What does the rider say about this traffic fine, as an answer to what they were asked?",
                 "criteria": options,
             }
         },
