@@ -84,7 +84,6 @@
   "Something went wrong. Please try again.": "कुछ गड़बड़ हो गई। कृपया फिर कोशिश करें।",
   "This photo could not be opened. Try a JPG or PNG.": "यह फोटो नहीं खुल सकी। JPG या PNG आज़माएं।",
   "The microphone is blocked. Allow it in your browser, or type instead.": "माइक्रोफोन बंद है। अपने ब्राउज़र में इसे चालू करें, या टाइप करके बताएं।",
-  "Sarvam is busy. Try again in a minute.": "Sarvam व्यस्त है। एक मिनट में फिर कोशिश करें।",
   "Sarvam could not process this. Please try again.": "Sarvam इसे प्रोसेस नहीं कर सका। कृपया फिर कोशिश करें।",
   "Use a JPG or PNG photo. The challan can also be a PDF.": "JPG या PNG फोटो इस्तेमाल करें। चालान PDF में भी हो सकता है।",
   "That file is over 6 MB. Use a smaller one.": "यह फाइल 6 MB से बड़ी है। छोटी फाइल इस्तेमाल करें।",
@@ -124,7 +123,12 @@
   "Without proof this is hard to win. First try to get the payment receipt with the challan number.": "सबूत के बिना जीतना मुश्किल है। पहले चालान नंबर के साथ पेमेंट की रसीद लेने की कोशिश करें।",
   "Without proof this is hard to win. First try to get a clear copy of the offence photo.": "सबूत के बिना जीतना मुश्किल है। पहले अपराध की फोटो की साफ कॉपी लेने की कोशिश करें।",
   "The challan could not be read. Try a clearer photo.": "चालान पढ़ा नहीं जा सका। कृपया ज़्यादा साफ़ फोटो लगाएँ।",
-  "I zoomed in. The numbers are the same.": "मैंने ज़ूम करके देखा। नंबर एक ही हैं।"
+  "I zoomed in. The numbers are the same.": "मैंने ज़ूम करके देखा। नंबर एक ही हैं।",
+  "The free limit for today is used up. Please come back tomorrow.": "आज की मुफ़्त सीमा खत्म हो गई है। कृपया कल दोबारा आएँ।",
+  "You have reached your limit for today. Please come back tomorrow.": "आपने आज की सीमा पूरी कर ली है। कृपया कल दोबारा आएँ।",
+  "This file could not be opened. Try another one.": "यह फ़ाइल खोली नहीं जा सकी। कोई दूसरी फ़ाइल आज़माएँ।",
+  "This PDF has too many pages. Send only the challan page.": "इस PDF में बहुत ज़्यादा पेज हैं। सिर्फ़ चालान वाला पेज भेजें।",
+  "Sarvam is busy. Try again in a minute.": "सर्वम व्यस्त है। एक मिनट बाद फिर कोशिश करें।"
  },
  "ta-IN": {
   "Is this challan really yours?": "இந்த சலான் உண்மையாக உங்களுடையதா?",
@@ -211,7 +215,6 @@
   "Something went wrong. Please try again.": "ஏதோ தவறு ஏற்பட்டது. தயவுசெய்து மீண்டும் முயற்சிக்கவும்.",
   "This photo could not be opened. Try a JPG or PNG.": "இந்த போட்டோவைத் திறக்க முடியவில்லை. JPG அல்லது PNG முயற்சிக்கவும்.",
   "The microphone is blocked. Allow it in your browser, or type instead.": "மைக்கோபோன் தடுக்கப்பட்டுள்ளது. உங்கள் பிரௌசரில் அனுமதிக்கவும், அல்லது டைப் செய்யவும்.",
-  "Sarvam is busy. Try again in a minute.": "Sarvam பிஸியாக இருக்கிறது. ஒரு நிமிடத்தில் மீண்டும் முயற்சிக்கவும்.",
   "Sarvam could not process this. Please try again.": "Sarvam-ஆல் இதை செயல்படுத்த முடியவில்லை. தயவுசெய்து மீண்டும் முயற்சிக்கவும்.",
   "Use a JPG or PNG photo. The challan can also be a PDF.": "JPG அல்லது PNG photo பயன்படுத்தவும். challan PDF ஆகவும் இருக்கலாம்.",
   "That file is over 6 MB. Use a smaller one.": "அந்த file 6 MB-க்கு மேல் இருக்கிறது. சிறிய ஒன்றைப் பயன்படுத்தவும்.",
@@ -251,7 +254,12 @@
   "Without proof this is hard to win. First try to get the payment receipt with the challan number.": "ஆதாரம் இல்லாமல் இதில் வெல்வது கடினம். முதலில் challan எண்ணுடன் கூடிய பணம் செலுத்திய ரசீதைப் பெற முயற்சிக்கவும்.",
   "Without proof this is hard to win. First try to get a clear copy of the offence photo.": "ஆதாரம் இல்லாமல் இதில் வெல்வது கடினம். முதலில் குற்றம் நடந்த photo-வின் தெளிவான நகலைப் பெற முயற்சிக்கவும்.",
   "The challan could not be read. Try a clearer photo.": "சலானை படிக்க முடியவில்லை. தெளிவான போட்டோ ஒன்றை முயற்சிக்கவும்.",
-  "I zoomed in. The numbers are the same.": "நான் பெரிதாக்கிப் பார்த்தேன். எண்கள் ஒரே மாதிரியாக இருக்கின்றன."
+  "I zoomed in. The numbers are the same.": "நான் பெரிதாக்கிப் பார்த்தேன். எண்கள் ஒரே மாதிரியாக இருக்கின்றன.",
+  "The free limit for today is used up. Please come back tomorrow.": "இன்றைய இலவச வரம்பு முடிந்துவிட்டது. நாளை மீண்டும் வாருங்கள்.",
+  "You have reached your limit for today. Please come back tomorrow.": "இன்றைய வரம்பை நீங்கள் அடைந்துவிட்டீர்கள். நாளை மீண்டும் வாருங்கள்.",
+  "This file could not be opened. Try another one.": "இந்த ஃபைலை திறக்க முடியவில்லை. வேறு ஒன்றை முயற்சிக்கவும்.",
+  "This PDF has too many pages. Send only the challan page.": "இந்த PDF-ல் அதிக பக்கங்கள் உள்ளன. சலான் பக்கத்தை மட்டும் அனுப்பவும்.",
+  "Sarvam is busy. Try again in a minute.": "Sarvam தொழில்படுகிறது. ஒரு நிமிடத்தில் மீண்டும் முயற்சிக்கவும்."
  },
  "te-IN": {
   "Is this challan really yours?": "ఈ చలాన్ నిజంగా మీదేనా?",
@@ -338,7 +346,6 @@
   "Something went wrong. Please try again.": "ఏదో తప్పు జరిగింది. దయచేసి మళ్లీ ప్రయత్నించండి.",
   "This photo could not be opened. Try a JPG or PNG.": "ఈ ఫోటో తెరవడం సాధ్యం కాలేదు. JPG లేదా PNG ప్రయత్నించండి.",
   "The microphone is blocked. Allow it in your browser, or type instead.": "మైక్రోఫోన్ బ్లాక్ అయి ఉంది. మీ బ్రౌజర్‌లో అనుమతించండి, లేదా టైప్ చేయండి.",
-  "Sarvam is busy. Try again in a minute.": "Sarvam బిజీగా ఉంది. ఒక నిమిషం తర్వాత మళ్ళీ ప్రయత్నించండి.",
   "Sarvam could not process this. Please try again.": "Sarvam దీన్ని ప్రాసెస్ చేయలేకపోయింది. దయచేసి మళ్ళీ ప్రయత్నించండి.",
   "Use a JPG or PNG photo. The challan can also be a PDF.": "JPG లేదా PNG ఫోటో వాడండి. చలాన్ PDF రూపంలో కూడా ఉండవచ్చు.",
   "That file is over 6 MB. Use a smaller one.": "ఆ ఫైల్ 6 MB కంటే ఎక్కువగా ఉంది. చిన్నది వాడండి.",
@@ -378,7 +385,12 @@
   "Without proof this is hard to win. First try to get the payment receipt with the challan number.": "సాక్ష్యం లేకుంటే గెలవడం కష్టం. ముందుగా చలాన్ నంబర్‌తో కూడిన పేమెంట్ రసీదు తీసుకోవడానికి ప్రయత్నించండి.",
   "Without proof this is hard to win. First try to get a clear copy of the offence photo.": "సాక్ష్యం లేకుంటే గెలవడం కష్టం. ముందుగా నేరం జరిగిన ఫోటో స్పష్టమైన కాపీ తీసుకోవడానికి ప్రయత్నించండి.",
   "The challan could not be read. Try a clearer photo.": "చలాన్ చదవడం సాధ్యం కాలేదు. క్లియర్ గా ఉన్న ఫోటో తీసి మళ్లీ ప్రయత్నించండి.",
-  "I zoomed in. The numbers are the same.": "నేను జూమ్ చేసి చూశాను. నంబర్లు ఒకటే ఉన్నాయి."
+  "I zoomed in. The numbers are the same.": "నేను జూమ్ చేసి చూశాను. నంబర్లు ఒకటే ఉన్నాయి.",
+  "The free limit for today is used up. Please come back tomorrow.": "ఈ రోజు ఉచిత పరిమితి పూర్తయింది. దయచేసి రేపు మళ్ళీ రండి.",
+  "You have reached your limit for today. Please come back tomorrow.": "ఈ రోజు మీ పరిమితి పూర్తయింది. దయచేసి రేపు మళ్ళీ రండి.",
+  "This file could not be opened. Try another one.": "ఈ ఫైల్ తెరవడం సాధ్యం కాలేదు. ఇంకో ఫైల్ ప్రయత్నించండి.",
+  "This PDF has too many pages. Send only the challan page.": "ఈ PDF లో చాలా పేజీలు ఉన్నాయి. చల్లాన్ పేజీ మాత్రమే పంపండి.",
+  "Sarvam is busy. Try again in a minute.": "సర్వం బిజీగా ఉంది. ఒక నిమిషం తర్వాత మళ్ళీ ప్రయత్నించండి."
  },
  "kn-IN": {
   "Is this challan really yours?": "ಈ ಚಲಾನ್ ನಿಜವಾಗಿಯೂ ನಿಮ್ಮದೇ?",
@@ -465,7 +477,6 @@
   "Something went wrong. Please try again.": "ಏನೋ ತೊಂದರೆ ಆಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
   "This photo could not be opened. Try a JPG or PNG.": "ಈ ಫೋಟೋ ತೆರೆಯಲಾಗಲಿಲ್ಲ. JPG ಅಥವಾ PNG ಪ್ರಯತ್ನಿಸಿ.",
   "The microphone is blocked. Allow it in your browser, or type instead.": "ಮೈಕ್ರೊಫೋನ್ ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ. ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಅನುಮತಿಸಿ, ಅಥವಾ ಬರೆದು ಹೇಳಿ.",
-  "Sarvam is busy. Try again in a minute.": "Sarvam ಕಾರ್ಯನಿರತವಾಗಿದೆ. ಒಂದು ನಿಮಿಷದ ನಂತರ ಪ್ರಯತ್ನಿಸಿ.",
   "Sarvam could not process this. Please try again.": "Sarvam ಇದನ್ನು ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
   "Use a JPG or PNG photo. The challan can also be a PDF.": "JPG ಅಥವಾ PNG ಫೋಟೋ ಬಳಸಿ. ಚಲಾನ್ PDF ಆಗಿರಬಹುದು.",
   "That file is over 6 MB. Use a smaller one.": "ಆ ಫೈಲ್ 6 MB ಗಿಂತ ದೊಡ್ಡದಾಗಿದೆ. ಚಿಕ್ಕದನ್ನು ಬಳಸಿ.",
@@ -505,7 +516,12 @@
   "Without proof this is hard to win. First try to get the payment receipt with the challan number.": "ಸಾಕ್ಷ್ಯವಿಲ್ಲದೆ ಗೆಲುವು ಕಷ್ಟ. ಮೊದಲು ಚಲಾನ್ ಸಂಖ್ಯೆಯೊಂದಿಗೆ ಪೇಮೆಂಟ್ ರಸೀದಿ ಪಡೆಯಲು ಪ್ರಯತ್ನಿಸಿ.",
   "Without proof this is hard to win. First try to get a clear copy of the offence photo.": "ಸಾಕ್ಷ್ಯವಿಲ್ಲದೆ ಗೆಲುವು ಕಷ್ಟ. ಮೊದಲು ಅಪರಾಧದ ಫೋಟೋದ ಸ್ಪಷ್ಟ ಪ್ರತಿ ಪಡೆಯಲು ಪ್ರಯತ್ನಿಸಿ.",
   "The challan could not be read. Try a clearer photo.": "ಚಲಾನ್ ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಸ್ಪಷ್ಟವಾದ ಫೋಟೋ ತೆಗೆದು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
-  "I zoomed in. The numbers are the same.": "ನಾನು ಜೂಮ್ ಮಾಡಿ ನೋಡಿದೆ. ಸಂಖ್ಯೆಗಳು ಒಂದೇ ಆಗಿವೆ."
+  "I zoomed in. The numbers are the same.": "ನಾನು ಜೂಮ್ ಮಾಡಿ ನೋಡಿದೆ. ಸಂಖ್ಯೆಗಳು ಒಂದೇ ಆಗಿವೆ.",
+  "The free limit for today is used up. Please come back tomorrow.": "ಇಂದಿನ ಉಚಿತ ಮಿತಿ ಮುಗಿದಿದೆ. ದಯವಿಟ್ಟು ನಾಳೆ ಮತ್ತೆ ಬನ್ನಿ.",
+  "You have reached your limit for today. Please come back tomorrow.": "ಇಂದಿನ ನಿಮ್ಮ ಮಿತಿ ಮುಗಿದಿದೆ. ದಯವಿಟ್ಟು ನಾಳೆ ಮತ್ತೆ ಬನ್ನಿ.",
+  "This file could not be opened. Try another one.": "ಈ ಫೈಲ್ ತೆರೆಯಲಾಗಲಿಲ್ಲ. ಬೇರೊಂದು ಪ್ರಯತ್ನಿಸಿ.",
+  "This PDF has too many pages. Send only the challan page.": "ಈ PDF ನಲ್ಲಿ ಪುಟಗಳು ತುಂಬಾ ಇವೆ. ಚಲಾನ್ ಇರುವ ಪುಟವನ್ನು ಮಾತ್ರ ಕಳುಹಿಸಿ.",
+  "Sarvam is busy. Try again in a minute.": "ಸರ್ವಂ ಕಾರ್ಯನಿರತವಾಗಿದೆ. ಒಂದು ನಿಮಿಷದಲ್ಲಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
  },
  "ml-IN": {
   "Is this challan really yours?": "ഈ ചലൻ ശരിക്കും നിങ്ങളുടേതാണോ?",
@@ -592,7 +608,6 @@
   "Something went wrong. Please try again.": "എന്തോ തകരാറുണ്ടായി. ദയവായി വീണ്ടും ശ്രമിക്കൂ.",
   "This photo could not be opened. Try a JPG or PNG.": "ഈ ഫോട്ടോ തുറക്കാനായില്ല. JPG അല്ലെങ്കിൽ PNG പരിശോധിക്കൂ.",
   "The microphone is blocked. Allow it in your browser, or type instead.": "മൈക്ക് ബ്ലോക്ക് ചെയ്തിരിക്കുന്നു. ബ്രൗസറിൽ അനുവദിക്കുക, അല്ലെങ്കിൽ ടൈപ്പ് ചെയ്യുക.",
-  "Sarvam is busy. Try again in a minute.": "Sarvam തിരക്കിലാണ്. ഒരു നിമിഷം കഴിഞ്ഞ് ശ്രമിക്കൂ.",
   "Sarvam could not process this. Please try again.": "Sarvam-ന് ഇത് പ്രോസസ് ചെയ്യാനായില്ല. ദയവായി വീണ്ടും ശ്രമിക്കൂ.",
   "Use a JPG or PNG photo. The challan can also be a PDF.": "JPG അല്ലെങ്കിൽ PNG ഫോട്ടോ ഉപയോഗിക്കൂ. ചല്ലാൻ PDF ആയിട്ടും ആകാം.",
   "That file is over 6 MB. Use a smaller one.": "ആ ഫയൽ 6 MB-യിൽ കൂടുതലാണ്. ചെറുതായ ഒന്ന് ഉപയോഗിക്കൂ.",
@@ -632,7 +647,12 @@
   "Without proof this is hard to win. First try to get the payment receipt with the challan number.": "തെളിവില്ലെങ്കിൽ ജയിക്കാൻ പ്രയാസമാണ്. ആദ്യം challan നമ്പറുള്ള പണമടയ്ക്കൽ രസീത് ശ്രമിച്ച് എടുക്കുക.",
   "Without proof this is hard to win. First try to get a clear copy of the offence photo.": "തെളിവില്ലെങ്കിൽ ജയിക്കാൻ പ്രയാസമാണ്. ആദ്യം കുറ്റത്തിന്റെ photo-യുടെ വ്യക്തമായ ഒരു പകർപ്പ് ശ്രമിച്ച് എടുക്കുക.",
   "The challan could not be read. Try a clearer photo.": "ചലാൻ വായിക്കാൻ കഴിഞ്ഞില്ല. കൂടുതൽ വ്യക്തമായ ഒരു ഫോട്ടോ ശ്രമിക്കൂ.",
-  "I zoomed in. The numbers are the same.": "ഞാൻ സൂം ചെയ്തു നോക്കി. നമ്പറുകൾ ഒന്നുതന്നെയാണ്."
+  "I zoomed in. The numbers are the same.": "ഞാൻ സൂം ചെയ്തു നോക്കി. നമ്പറുകൾ ഒന്നുതന്നെയാണ്.",
+  "The free limit for today is used up. Please come back tomorrow.": "ഇന്നത്തെ സൗജന്യ പരിധി കഴിഞ്ഞു. ദയവായി നാളെ വീണ്ടും വരൂ.",
+  "You have reached your limit for today. Please come back tomorrow.": "ഇന്നത്തെ പരിധി നിങ്ങൾ എത്തിച്ചേർന്നു. ദയവായി നാളെ വീണ്ടും വരൂ.",
+  "This file could not be opened. Try another one.": "ഈ ഫയൽ തുറക്കാൻ കഴിഞ്ഞില്ല. മറ്റൊന്ന് ശ്രമിക്കൂ.",
+  "This PDF has too many pages. Send only the challan page.": "ഈ PDF-ൽ വളരെയധികം പേജുകൾ ഉണ്ട്. ചാലൻ പേജ് മാത്രം അയക്കൂ.",
+  "Sarvam is busy. Try again in a minute.": "സർവം തിരക്കിലാണ്. ഒരു നിമിഷം കഴിഞ്ഞ് ശ്രമിക്കൂ."
  },
  "mr-IN": {
   "Is this challan really yours?": "हा चलान खरोक्च तुमचा आहे का?",
@@ -719,7 +739,6 @@
   "Something went wrong. Please try again.": "काहीतरी चुकले. कृपया पुन्हा प्रयत्न करा.",
   "This photo could not be opened. Try a JPG or PNG.": "हा फोटो उघडता आला नाही. JPG किंवा PNG वापरून पहा.",
   "The microphone is blocked. Allow it in your browser, or type instead.": "मायक्रोफोन बंद आहे. ब्राउझरमध्ये परवानगी द्या, किंवा टाइप करा.",
-  "Sarvam is busy. Try again in a minute.": "Sarvam व्यस्त आहे. एक मिनिटानंतर पुन्हा प्रयत्न करा.",
   "Sarvam could not process this. Please try again.": "Sarvam ला हे प्रक्रिया करता आले नाही. कृपया पुन्हा प्रयत्न करा.",
   "Use a JPG or PNG photo. The challan can also be a PDF.": "JPG किंवा PNG फोटो वापरा. चलन PDF मध्येही असू शकते.",
   "That file is over 6 MB. Use a smaller one.": "ती फाईल 6 MB पेक्षा जास्त आहे. लहान फाईल वापरा.",
@@ -759,7 +778,12 @@
   "Without proof this is hard to win. First try to get the payment receipt with the challan number.": "पुराव्याशिवाय हे जिंकणे कठीण आहे. आधी challan नंबर असलेली पेमेंट रसीद मिळवण्याचा प्रयत्न करा.",
   "Without proof this is hard to win. First try to get a clear copy of the offence photo.": "पुराव्याशिवाय हे जिंकणे कठीण आहे. आधी गुन्ह्याच्या photo ची स्पष्ट प्रत मिळवण्याचा प्रयत्न करा.",
   "The challan could not be read. Try a clearer photo.": "चलन वाचता आले नाही. अधिक स्पष्ट फोटो घेऊन पुन्हा प्रयत्न करा.",
-  "I zoomed in. The numbers are the same.": "मी फोटो ज़ूम केला. नंबर प्लेटवरील आकडे सारखेच आहेत."
+  "I zoomed in. The numbers are the same.": "मी फोटो ज़ूम केला. नंबर प्लेटवरील आकडे सारखेच आहेत.",
+  "The free limit for today is used up. Please come back tomorrow.": "आजची मोफत मर्यादा संपली आहे. कृपया उद्या पुन्हा या.",
+  "You have reached your limit for today. Please come back tomorrow.": "तुम्ही आजची मर्यादा पूर्ण केली आहे. कृपया उद्या पुन्हा या.",
+  "This file could not be opened. Try another one.": "ही फाईल उघडता आली नाही. दुसरी फाईल वापरून पहा.",
+  "This PDF has too many pages. Send only the challan page.": "या PDF मध्ये खूप पाने आहेत. फक्त challan चे पान पाठवा.",
+  "Sarvam is busy. Try again in a minute.": "सर्व्हम सध्या व्यस्त आहे. एका मिनिटानंतर पुन्हा प्रयत्न करा."
  },
  "bn-IN": {
   "Is this challan really yours?": "এই চালানটা কি সত্যিই আপনার?",
@@ -846,7 +870,6 @@
   "Something went wrong. Please try again.": "কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।",
   "This photo could not be opened. Try a JPG or PNG.": "এই ছবিটা খোলা যায়নি। JPG বা PNG দিয়ে চেষ্টা করুন।",
   "The microphone is blocked. Allow it in your browser, or type instead.": "মাইক্রোফোন বন্ধ আছে। ব্রাউজারে অনুমতি দিন, নয়তো লিখে দিন।",
-  "Sarvam is busy. Try again in a minute.": "Sarvam এখন ব্যস্ত আছে। এক মিনিট পরে আবার চেষ্টা করুন।",
   "Sarvam could not process this. Please try again.": "Sarvam এটা প্রসেস করতে পারেনি। অনুগ্রহ করে আবার চেষ্টা করুন।",
   "Use a JPG or PNG photo. The challan can also be a PDF.": "JPG বা PNG ছবি ব্যবহার করুন। চ্যালানটা PDF-ও হতে পারে।",
   "That file is over 6 MB. Use a smaller one.": "এই ফাইলটা ৬ MB-র বেশি। ছোট একটা ফাইল ব্যবহার করুন।",
@@ -886,7 +909,12 @@
   "Without proof this is hard to win. First try to get the payment receipt with the challan number.": "প্রমাণ ছাড়া এটা জেতা কঠিন। প্রথমে চেষ্টা করুন চালান নম্বর সহ পেমেন্টের রশিদ জোগাড় করতে।",
   "Without proof this is hard to win. First try to get a clear copy of the offence photo.": "প্রমাণ ছাড়া এটা জেতা কঠিন। প্রথমে চেষ্টা করুন অপরাধের ছবির একটা পরিষ্কার কপি জোগাড় করতে।",
   "The challan could not be read. Try a clearer photo.": "চ্যালানটি পড়া যায়নি। আরও স্পষ্ট একটা ছবি দিয়ে আবার চেষ্টা করুন।",
-  "I zoomed in. The numbers are the same.": "আমি জুম করে দেখেছি। সংখ্যাগুলো একই।"
+  "I zoomed in. The numbers are the same.": "আমি জুম করে দেখেছি। সংখ্যাগুলো একই।",
+  "The free limit for today is used up. Please come back tomorrow.": "আজকের ফ্রি লিমিট শেষ হয়ে গেছে। অনুগ্রহ করে আগামীকাল আবার আসুন।",
+  "You have reached your limit for today. Please come back tomorrow.": "আপনি আজকের লিমিট পর্যন্ত পৌঁছে গেছেন। অনুগ্রহ করে আগামীকাল আবার আসুন।",
+  "This file could not be opened. Try another one.": "এই ফাইলটি খোলা যায়নি। অন্য একটি দিয়ে চেষ্টা করুন।",
+  "This PDF has too many pages. Send only the challan page.": "এই PDF-এ অনেক বেশি পৃষ্ঠা আছে। শুধু চালানের পৃষ্ঠাটি পাঠান।",
+  "Sarvam is busy. Try again in a minute.": "সর্বম এখন ব্যস্ত আছে। এক মিনিট পরে আবার চেষ্টা করুন।"
  },
  "gu-IN": {
   "Is this challan really yours?": "શું આ ચલણ ખરેખર તમારું છે?",
@@ -973,7 +1001,6 @@
   "Something went wrong. Please try again.": "કંઈક ખોટું થયું. મહેરબાની કરીને ફરી પ્રયાસ કરો.",
   "This photo could not be opened. Try a JPG or PNG.": "આ ફોટો ખોલી શકાયો નથી. JPG કે PNG પ્રયાસ કરો.",
   "The microphone is blocked. Allow it in your browser, or type instead.": "માઇક્રોફોન બ્લોક છે. તમારા બ્રાઉઝરમાં પરવાનગી આપો, અથવા ટાઇપ કરો.",
-  "Sarvam is busy. Try again in a minute.": "Sarvam વ્યસ્ત છે. એક મિનિટ પછી ફરી પ્રયાસ કરો.",
   "Sarvam could not process this. Please try again.": "Sarvam આને પ્રોસેસ કરી શક્યું નથી. મહેરબાની કરીને ફરી પ્રયાસ કરો.",
   "Use a JPG or PNG photo. The challan can also be a PDF.": "JPG કે PNG ફોટો વાપરો. ચallan PDF માં પણ હોઈ શકે.",
   "That file is over 6 MB. Use a smaller one.": "આ ફાઈલ 6 MB થી મોટી છે. નાની ફાઈલ વાપરો.",
@@ -1013,7 +1040,12 @@
   "Without proof this is hard to win. First try to get the payment receipt with the challan number.": "પુરાવા વગર જીતવું મુશ્કેલ છે. પહેલા ચેલન નંબર સાથે પેમેન્ટની રસીદ મેળવવાનો પ્રયાસ કરો.",
   "Without proof this is hard to win. First try to get a clear copy of the offence photo.": "પુરાવા વગર જીતવું મુશ્કેલ છે. પહેલા ગુનાના ફોટાની સ્પષ્ટ નકલ મેળવવાનો પ્રયાસ કરો.",
   "The challan could not be read. Try a clearer photo.": "ચેલાન વાંચી શકાયો નથી. વધુ સ્પષ્ટ ફોટો લઈને ફરી પ્રયાસ કરો.",
-  "I zoomed in. The numbers are the same.": "મેં ઝૂમ કરીને જોયું. નંબર પ્લેટ સરખી જ છે."
+  "I zoomed in. The numbers are the same.": "મેં ઝૂમ કરીને જોયું. નંબર પ્લેટ સરખી જ છે.",
+  "The free limit for today is used up. Please come back tomorrow.": "આજની મફત મર્યાદા પૂરી થઈ ગઈ છે. કૃપા કરીને કાલે ફરી આવજો.",
+  "You have reached your limit for today. Please come back tomorrow.": "તમે આજની તમારી મર્યાદા પૂરી કરી લીધી છે. કૃપા કરીને કાલે ફરી આવજો.",
+  "This file could not be opened. Try another one.": "આ ફાઇલ ખોલી શકાઈ નથી. બીજી એક ફાઇલ અજમાવો.",
+  "This PDF has too many pages. Send only the challan page.": "આ PDF માં ઘણા બધા પેજ છે. ફક્ત ચલણવાળો પેજ મોકલો.",
+  "Sarvam is busy. Try again in a minute.": "સર્વમ વ્યસ્ત છે. એક મિનિટ પછી ફરી પ્રયાસ કરો."
  },
  "pa-IN": {
   "Is this challan really yours?": "ਕੀ ਇਹ ਚਲਾਨ ਸੱਚਮੁੱਚ ਤੁਹਾਡਾ ਹੈ?",
@@ -1100,7 +1132,6 @@
   "Something went wrong. Please try again.": "ਕੁਝ ਗੜਬੜ ਹੋ ਗਈ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "This photo could not be opened. Try a JPG or PNG.": "ਇਹ ਫੋਟੋ ਖੋਲ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ। JPG ਜਾਂ PNG ਵਰਤੋ।",
   "The microphone is blocked. Allow it in your browser, or type instead.": "ਮਾਈਕ੍ਰੋਫੋਨ ਬੰਦ ਹੈ। ਆਪਣੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਇਜਾਜ਼ਤ ਦਿਓ, ਜਾਂ ਲਿਖ ਕੇ ਦੱਸੋ।",
-  "Sarvam is busy. Try again in a minute.": "Sarvam ਵਿਅਸਤ ਹੈ। ਇੱਕ ਮਿੰਟ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "Sarvam could not process this. Please try again.": "Sarvam ਇਹ ਪ੍ਰੋਸੈਸ ਨਹੀਂ ਕਰ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "Use a JPG or PNG photo. The challan can also be a PDF.": "JPG ਜਾਂ PNG ਫੋਟੋ ਵਰਤੋ। ਚਾਲਾਨ PDF ਵਿੱਚ ਵੀ ਹੋ ਸਕਦਾ ਹੈ।",
   "That file is over 6 MB. Use a smaller one.": "ਇਹ ਫਾਈਲ 6 MB ਤੋਂ ਵੱਧ ਹੈ। ਕੋਈ ਛੋਟੀ ਫਾਈਲ ਵਰਤੋ।",
@@ -1140,7 +1171,12 @@
   "Without proof this is hard to win. First try to get the payment receipt with the challan number.": "ਸਬੂਤ ਤੋਂ ਬਿਨਾਂ ਜਿੱਤਣਾ ਔਖਾ ਹੈ। ਪਹਿਲਾਂ challan ਨੰਬਰ ਵਾਲੀ ਪੈਸੇ ਭੁਗਤਾਨ ਦੀ ਰਸੀਦ ਲੈਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "Without proof this is hard to win. First try to get a clear copy of the offence photo.": "ਸਬੂਤ ਤੋਂ ਬਿਨਾਂ ਜਿੱਤਣਾ ਔਖਾ ਹੈ। ਪਹਿਲਾਂ ਦੋਸ਼ ਵਾਲੀ photo ਦੀ ਸਾਫ਼ ਕਾਪੀ ਲੈਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "The challan could not be read. Try a clearer photo.": "ਚਾਲਾਨ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਕੋਈ ਸਾਫ਼ ਫੋਟੋ ਨਾਲ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
-  "I zoomed in. The numbers are the same.": "ਮੈਂ ਫੋਟੋ ਨੂੰ ਜ਼ੂਮ ਕੀਤਾ। ਨੰਬਰ ਪਲੇਟ ਦੇ ਅੰਕ ਇੱਕੋ ਹਨ।"
+  "I zoomed in. The numbers are the same.": "ਮੈਂ ਫੋਟੋ ਨੂੰ ਜ਼ੂਮ ਕੀਤਾ। ਨੰਬਰ ਪਲੇਟ ਦੇ ਅੰਕ ਇੱਕੋ ਹਨ।",
+  "The free limit for today is used up. Please come back tomorrow.": "ਅੱਜ ਦੀ ਮੁਫ਼ਤ ਸੀਮਾ ਖ਼ਤਮ ਹੋ ਗਈ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਕੱਲ੍ਹ ਦੁਬਾਰਾ ਆਉ।",
+  "You have reached your limit for today. Please come back tomorrow.": "ਤੁਸੀਂ ਅੱਜ ਦੀ ਸੀਮਾ ਪੂਰੀ ਕਰ ਲਈ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਕੱਲ੍ਹ ਦੁਬਾਰਾ ਆਉ।",
+  "This file could not be opened. Try another one.": "ਇਹ ਫਾਈਲ ਖੋਲ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ। ਕੋਈ ਹੋਰ ਫਾਈਲ ਨਾਲ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  "This PDF has too many pages. Send only the challan page.": "ਇਸ PDF ਵਿੱਚ ਬਹੁਤ ਜ਼ਿਆਦਾ ਪੰਨੇ ਹਨ। ਸਿਰਫ਼ ਚਲਾਨ ਵਾਲਾ ਪੰਨਾ ਭੇਜੋ।",
+  "Sarvam is busy. Try again in a minute.": "ਸਰਵਮ ਵਿਅਸਤ ਹੈ। ਇੱਕ ਮਿੰਟ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
  },
  "od-IN": {
   "Is this challan really yours?": "ଏହି ଚାଲାନ୍ ଆସେ ତ ଆପଣଙ୍କର?",
@@ -1227,7 +1263,6 @@
   "Something went wrong. Please try again.": "କିଛି ଭୁଲ ହୋଇଗଲା। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
   "This photo could not be opened. Try a JPG or PNG.": "ଏହି ଫୋଟୋ ଖୋଲିହେଲା ନାହିଁ। JPG ବା PNG ଚେଷ୍ଟା କରନ୍ତୁ।",
   "The microphone is blocked. Allow it in your browser, or type instead.": "ମାଇକ୍ରୋଫୋନ୍ ବନ୍ଦ ଅଛି। ବ୍ରାଉଜରରେ ଅନୁମତି ଦିଅନ୍ତୁ, ନହେଲେ ଲେଖି ଦିଅନ୍ତୁ।",
-  "Sarvam is busy. Try again in a minute.": "Sarvam ବ୍ୟସ୍ତ ଅଛି। ଏକ ମିନିଟ୍ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
   "Sarvam could not process this. Please try again.": "Sarvam ଏହା ପ୍ରକ୍ରିୟା କରିପାରିଲା ନାହିଁ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
   "Use a JPG or PNG photo. The challan can also be a PDF.": "JPG କିମ୍ବା PNG ଫଟୋ ବ୍ୟବହାର କରନ୍ତୁ। ଚାଲାନ୍ PDF ମଧ୍ୟ ହୋଇପାରିବ।",
   "That file is over 6 MB. Use a smaller one.": "ଏହି ଫାଇଲ୍ 6 MB ରୁ ଅଧିକ ଅଟେ। ଛୋଟ ଫାଇଲ୍ ବ୍ୟବହାର କରନ୍ତୁ।",
@@ -1267,6 +1302,11 @@
   "Without proof this is hard to win. First try to get the payment receipt with the challan number.": "ପ୍ରମାଣ ବିନା ଏହା ଜିତିବା କଷ୍ଟ। ପ୍ରଥମେ challan ନମ୍ବର ସହିତ ପେମେଣ୍ଟ ରସିଦ ପାଇବାକୁ ଚେଷ୍ଟା କରନ୍ତୁ।",
   "Without proof this is hard to win. First try to get a clear copy of the offence photo.": "ପ୍ରମାଣ ବିନା ଏହା ଜିତିବା କଷ୍ଟ। ପ୍ରଥମେ ଅପରାଧର photo ର ଏକ ସ୍ପଷ୍ଟ କପି ପାଇବାକୁ ଚେଷ୍ଟା କରନ୍ତୁ।",
   "The challan could not be read. Try a clearer photo.": "ଚାଲାନ ପଢ଼ି ହେଲା ନାହିଁ। ଦୟାକରି ଅଧିକ ସ୍ପଷ୍ଟ ଫଟୋ ବ୍ୟବହାର କରନ୍ତୁ।",
-  "I zoomed in. The numbers are the same.": "ମୁଁ ଜୁମ୍ କରି ଦେଖିଲି। ନମ୍ବର ଦୁଇଟି ସମାନ ଅଛି।"
+  "I zoomed in. The numbers are the same.": "ମୁଁ ଜୁମ୍ କରି ଦେଖିଲି। ନମ୍ବର ଦୁଇଟି ସମାନ ଅଛି।",
+  "The free limit for today is used up. Please come back tomorrow.": "ଆଜି ପାଇଁ ମାଗଣା ସୀମା ସରିଗଲା। ଦୟାକରି ଆସନ୍ତାକାଲି ଫେରି ଆସନ୍ତୁ।",
+  "You have reached your limit for today. Please come back tomorrow.": "ଆଜି ପାଇଁ ଆପଣଙ୍କ ସୀମା ସରିଗଲା। ଦୟାକରି ଆସନ୍ତାକାଲି ଫେରି ଆସନ୍ତୁ।",
+  "This file could not be opened. Try another one.": "ଏହି ଫାଇଲ୍ ଖୋଲିହେଲା ନାହିଁ। ଅନ୍ୟ ଏକ ଫାଇଲ୍ ଚେଷ୍ଟା କରନ୍ତୁ।",
+  "This PDF has too many pages. Send only the challan page.": "ଏହି PDF ରେ ଅତି ଅଧିକ ପୃଷ୍ଠା ଅଛି। କେବଳ ଚାଲାନ୍ ପୃଷ୍ଠା ପଠାନ୍ତୁ।",
+  "Sarvam is busy. Try again in a minute.": "Sarvam ବ୍ୟସ୍ତ ଅଛି। ଏକ ମିନିଟ୍ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
  }
 }

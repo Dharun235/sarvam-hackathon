@@ -114,6 +114,7 @@ class Replies(unittest.TestCase):
 
     def test_every_text_is_translated(self):
         strings = translate_ui.page_strings()
+        self.assertIn("Sarvam is busy. Try again in a minute.", strings)
         table = json.loads((translate_ui.STATIC / "i18n.json").read_text())
         for code in translate_ui.NAMES:
             for text in strings:

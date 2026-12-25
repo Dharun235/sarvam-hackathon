@@ -1,0 +1,19 @@
+# Render Blueprint: free web service in Singapore, the closest region to India.
+services:
+  - type: web
+    name: challan-checker
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.13"
+      - key: SARVAM_API_KEY  # Typed into the dashboard.
+        sync: false
+      - key: DAILY_RUPEES
+        value: "150"
+      - key: PERSON_RUPEES
+        value: "40"

@@ -57,6 +57,12 @@ uv run --env-file .env python eval_reasons.py    # does Prism find the reason? u
 `eval_reasons.py` uses made-up Tamil and Hindi sentences. On the 16 written after the prompt was final:
 14 right, 1 wrong, 1 "not sure" (25 December 2026). That set is small.
 
+## Put it online
+
+`render.yaml` sets up a free [Render](https://render.com) web service. The key is typed into Render's dashboard and
+is never in this repo. `DAILY_RUPEES` and `PERSON_RUPEES` cap what visitors can spend in a day. The count is kept
+in memory, so it starts again whenever the server restarts.
+
 ## Limits
 
 - Tested only on made-up sample pictures so far, not on real challans.

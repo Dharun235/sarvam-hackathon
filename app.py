@@ -3,37 +3,65 @@
 Run: uv run --env-file .env uvicorn app:app
 """
 
+import io
 import json
+import os
+from collections import Counter
 from datetime import datetime
 from pathlib import Path
+from threading import Lock
 from typing import Annotated
 from zoneinfo import ZoneInfo
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
+from pypdf import PdfReader
+from pypdf.errors import PyPdfError
 from sarvamai.core.api_error import ApiError
 
 import checks
 import sarvam_api
 
 MAX_BYTES = 6 * 1024 * 1024
-IMAGES = {"image/jpeg", "image/png"}
+PDF_PAGES = 2  # Document AI charges for every page.
+IMAGES = {"image/jpeg": b"\xff\xd8\xff", "image/png": b"\x89PNG"}  # Type and the bytes it starts with.
+DOCUMENTS = IMAGES | {"application/pdf": b"%PDF"}
+INDIA = ZoneInfo("Asia/Kolkata")
+
+# Rough highest cost of one request in rupees. Together they keep strangers from using up the Sarvam credit.
+READ_COST, ANSWER_COST, COST_PER_LETTER_CHARACTER = 3, 1.5, 0.002
+DAILY_RUPEES = float(os.environ.get("DAILY_RUPEES", 150))
+PERSON_RUPEES = float(os.environ.get("PERSON_RUPEES", 40))
 WORDS = json.loads((Path(__file__).parent / "static" / "i18n.json").read_text())
 
 app = FastAPI(title="Challan checker")
+spent = Counter()  # Rupees by (day, visitor) and (day, "all"). Kept in memory, so a restart clears it.
+spending = Lock()
+
+
+def spend(rupees, request):
+    """Count the cost of a request, or refuse it when today's limit is reached."""
+    today = datetime.now(INDIA).date()
+    person, everyone = (today, request.client.host), (today, "all")
+    with spending:
+        for old in [key for key in spent if key[0] != today]:
+            del spent[old]
+        if spent[everyone] + rupees > DAILY_RUPEES:
+            raise HTTPException(429, "The free limit for today is used up. Please come back tomorrow.")
+        if spent[person] + rupees > PERSON_RUPEES:
+            raise HTTPException(429, "You have reached your limit for today. Please come back tomorrow.")
+        spent[person] += rupees
+        spent[everyone] += rupees
 
 
 @app.exception_handler(ApiError)
 def sarvam_failed(request, error):
     """Show the rider a plain message. The details go to the server log only."""
     print("Sarvam error", error.status_code, error.body)
-    busy = error.status_code in (429, 503)
-    text = (
-        "Sarvam is busy. Try again in a minute."
-        if busy
-        else "Sarvam could not process this. Please try again."
-    )
+    text = "Sarvam could not process this. Please try again."
+    if error.status_code in (429, 503):
+        text = "Sarvam is busy. Try again in a minute."
     return JSONResponse({"detail": text}, status_code=502)
 
 
@@ -43,12 +71,21 @@ def reading_failed(request, error):
 
 
 def load(upload, allowed):
-    """Return an upload as (name, bytes, content type) after checking its size and type."""
+    """Return an upload as (name, bytes, content type) after checking its type, size and pages."""
     if upload.content_type not in allowed:
         raise HTTPException(415, "Use a JPG or PNG photo. The challan can also be a PDF.")
     data = upload.file.read(MAX_BYTES + 1)
     if len(data) > MAX_BYTES:
         raise HTTPException(413, "That file is over 6 MB. Use a smaller one.")
+    if not data.startswith(allowed[upload.content_type]):
+        raise HTTPException(415, "This file could not be opened. Try another one.")
+    if upload.content_type == "application/pdf":
+        try:
+            pages = len(PdfReader(io.BytesIO(data)).pages)
+        except (PyPdfError, ValueError, KeyError, TypeError, AttributeError, RecursionError):
+            raise HTTPException(415, "This file could not be opened. Try another one.") from None
+        if pages > PDF_PAGES:
+            raise HTTPException(413, "This PDF has too many pages. Send only the challan page.")
     return upload.filename or "file", data, upload.content_type
 
 
@@ -58,13 +95,20 @@ def check_language(language):
 
 
 @app.post("/api/read")
-def read(challan: UploadFile, mine: UploadFile, offence: Annotated[UploadFile | None, File()] = None):
+def read(
+    request: Request,
+    challan: UploadFile,
+    mine: UploadFile,
+    offence: Annotated[UploadFile | None, File()] = None,
+):
     """Read the challan, the offence photo and the rider's vehicle photo."""
-    challan_file = load(challan, IMAGES | {"application/pdf"})
+    challan_file = load(challan, DOCUMENTS)
     if offence is None and challan_file[2] == "application/pdf":
         raise HTTPException(422, "Add the offence photo too. It cannot be read from inside a PDF.")
     offence_file = load(offence, IMAGES) if offence else challan_file
-    facts = sarvam_api.read_all(challan_file, offence_file, load(mine, IMAGES))
+    mine_file = load(mine, IMAGES)
+    spend(READ_COST, request)
+    facts = sarvam_api.read_all(challan_file, offence_file, mine_file)
     for part in facts.values():
         part["plate"] = checks.normalise_plate(part["plate"])
     return {"facts": facts}
@@ -72,7 +116,8 @@ def read(challan: UploadFile, mine: UploadFile, offence: Annotated[UploadFile | 
 
 @app.post("/api/decide")
 def decide(
-    facts: Annotated[str, Form()],
+    request: Request,
+    facts: Annotated[str, Form(max_length=3000)],
     language: Annotated[str, Form()],
     audio: Annotated[UploadFile | None, File()] = None,
     text: Annotated[str, Form(max_length=600)] = "",
@@ -87,12 +132,11 @@ def decide(
     try:
         facts = json.loads(facts)
         rows = checks.run_checks(facts)
-        days = checks.days_left(
-            facts["challan"].get("issue_date"), datetime.now(ZoneInfo("Asia/Kolkata")).date()
-        )
+        days = checks.days_left(facts["challan"].get("issue_date"), datetime.now(INDIA).date())
     except (ValueError, KeyError, TypeError, AttributeError):
         raise HTTPException(422, "The challan details are incomplete.") from None
 
+    spend(ANSWER_COST, request)
     heard = text.strip()
     if audio:
         codec = "mp4" if "mp4" in (audio.content_type or "") else "webm"
@@ -130,9 +174,14 @@ def decide(
 
 
 @app.post("/api/letter-in")
-def letter_in(letter: Annotated[str, Form(max_length=4000)], language: Annotated[str, Form()]):
+def letter_in(
+    request: Request,
+    letter: Annotated[str, Form(max_length=4000)],
+    language: Annotated[str, Form()],
+):
     """Translate the letter so the rider can read what they are sending."""
     check_language(language)
+    spend(len(letter) * COST_PER_LETTER_CHARACTER, request)
     return {"letter": "\n\n".join(sarvam_api.translate(p, "en-IN", language) for p in letter.split("\n\n"))}
 
 
