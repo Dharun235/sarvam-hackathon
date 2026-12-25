@@ -69,6 +69,8 @@ PICTURES = {
     "challan": challan(),
     "mine": scene(scooter("TN 00 AB 1234", "#c62828"), "SAMPLE DRAWING: rider's own vehicle"),
     "truck": scene(truck("TN 00 AD 7284", "#d9a520"), "SAMPLE DRAWING: offence photo"),
+    # Modelled on a real Chennai case: a grey scooter was carrying the number of the owner's red one.
+    "copied": scene(scooter("TN 00 AB 1234", "#8a8f94"), "SAMPLE DRAWING: offence photo"),
     "same": scene(scooter("TN 00 AB 1234", "#c62828"), "SAMPLE DRAWING: offence photo"),
     "lookalike": scene(scooter("TN 00 A8 1234", "#c62828"), "SAMPLE DRAWING: offence photo"),
 }

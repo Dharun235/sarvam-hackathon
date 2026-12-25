@@ -31,7 +31,6 @@
     <h1 data-t>Is this challan really yours?</h1>
     <div class="intro">
       <div id="hero-plates" aria-hidden="true"></div>
-      <p data-t>Wrong challan? I write your letter.</p>
     </div>
   </div>
 </header>
@@ -48,20 +47,21 @@
     </div>
     <button id="read" class="main" disabled data-t>Check</button>
     <p class="note" data-t>Photos go to Sarvam AI. We do not save them.</p>
-    <details class="samples"><summary data-t>Try an example</summary>
-      <button data-sample="truck" data-t>Wrong vehicle</button>
-      <button data-sample="lookalike" data-t>Almost the same number</button>
-      <button data-sample="same" data-t>Correct challan</button>
-    </details>
+    <div class="links">
+      <button class="plain" data-open="examples" data-t>Try an example</button>
+      <button class="plain" data-open="legal" data-t>Not legal advice</button>
+    </div>
   </section>
 
   <section id="step-facts" hidden>
     <h2 data-t>Did I read this correctly?</h2>
     <p id="several" class="warn" hidden data-t>More than one vehicle in the photo. Is this the right one?</p>
     <div id="vehicles"></div>
-    <details id="more"><summary data-t>Challan details</summary><div id="details"></div></details>
     <button id="facts-ok" class="main" data-t>Yes, this is correct</button>
-    <button id="back" class="plain" data-t>Change the photos</button>
+    <div class="links">
+      <button id="back" class="plain" data-t>Change the photos</button>
+      <button class="plain" data-open="more" data-t>Challan details</button>
+    </div>
   </section>
 
   <section id="step-answer" hidden>
@@ -78,36 +78,53 @@
     </div>
     <p id="heard" class="note"></p>
     <ul id="checks" class="checks"></ul>
-    <div id="letter-box" hidden>
-      <h2 id="letter-title" data-t>Your letter</h2>
-      <button id="copy" class="main" data-t>Copy the letter</button>
-      <a class="button" href="https://echallan.parivahan.gov.in/" target="_blank" rel="noopener" data-t>Open the official website</a>
-      <details><summary data-t>Read it and add your name</summary>
-        <textarea id="letter" rows="20" lang="en" aria-labelledby="letter-title"></textarea>
-        <button id="translate" data-t>Show it in my language</button>
-        <p id="letter-local" hidden></p>
-      </details>
-    </div>
+    <button id="open-letter" class="main" data-open="letter-sheet" hidden data-t>Your letter</button>
   </section>
 
   <section id="step-speak" hidden>
     <h2 id="ask" data-t>Tell me what is wrong</h2>
     <p id="ask-hint" data-t>For example: This is not my scooter.</p>
     <button id="record" class="main"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span></span></button>
-    <details><summary data-t>Type instead</summary>
-      <textarea id="typed" rows="3" maxlength="600"></textarea>
-      <button id="send-text" data-t>Send</button>
-    </details>
-    <button id="silent" class="plain" data-t>Check only the photos</button>
+    <div class="links">
+      <button class="plain" data-open="type" data-t>Type instead</button>
+      <button id="silent" class="plain" data-t>Check only the photos</button>
+    </div>
   </section>
 
-  <p id="status" role="status" hidden></p>
-  <p id="error" role="alert" hidden></p>
   <button id="again" class="plain" hidden data-t>Check another challan</button>
-  <footer><details><summary data-t>This is not legal advice</summary>
-    <p data-t>The 45 days are counted from the issue date. Your state may have different steps. Delhi challans go to the Delhi Traffic Police website.</p>
-  </details></footer>
 </main>
+
+<dialog id="examples">
+  <div class="top"><h2 data-t>Try an example</h2><button class="close" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <button data-sample="truck" data-t>Wrong vehicle</button>
+  <button data-sample="lookalike" data-t>Almost the same number</button>
+  <button data-sample="copied" data-t>Same number, different colour</button>
+  <button data-sample="same" data-t>Correct challan</button>
+</dialog>
+<dialog id="legal">
+  <div class="top"><h2 data-t>Not legal advice</h2><button class="close" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <p data-t>The 45 days are counted from the issue date. Your state may have different steps. Delhi challans go to the Delhi Traffic Police website.</p>
+</dialog>
+<dialog id="more">
+  <div class="top"><h2 data-t>Challan details</h2><button class="close" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div id="details"></div>
+</dialog>
+<dialog id="type">
+  <div class="top"><h2 data-t>Type instead</h2><button class="close" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <textarea id="typed" rows="4" maxlength="600"></textarea>
+  <button id="send-text" class="main" data-t>Send</button>
+</dialog>
+<dialog id="letter-sheet">
+  <div class="top"><h2 id="letter-title" data-t>Your letter</h2><button class="close" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <textarea id="letter" lang="en" aria-labelledby="letter-title"></textarea>
+  <p id="letter-local" hidden></p>
+  <button id="translate" data-t>Show it in my language</button>
+  <button id="copy" class="main" data-t>Copy the letter</button>
+  <a class="button" href="https://echallan.parivahan.gov.in/" target="_blank" rel="noopener" data-t>Open the official website</a>
+</dialog>
+
+<p id="status" class="bar" role="status" popover="manual"></p>
+<p id="error" class="bar" role="alert" popover="manual"></p>
 <script src="app.js"></script>
 </body>
 </html>

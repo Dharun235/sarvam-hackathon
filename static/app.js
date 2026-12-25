@@ -15,7 +15,7 @@ const SAY = {
   photo: "Offence photo", mine: "Your vehicle", plate: "Number plate", type: "Vehicle type", colour: "Colour",
   start: "Start speaking", stop: "Stop and check", answer: "Answer the question", ask: "Tell me what is wrong",
   reading: "Reading the photos. This can take a minute.", checking: "Checking", translating: "Translating",
-  heard: "You said:", listen: "Listen", copy: "Copy the letter", copied: "Copied",
+  heard: "You said:", listen: "Listen", close: "Close", copy: "Copy the letter", copied: "Copied",
   offline: "No connection. Check your internet and try again.", failed: "Something went wrong. Please try again.",
   badPhoto: "This photo could not be opened. Try a JPG or PNG.", noMic: "The microphone is blocked. Allow it in your browser, or type instead.",
 };
@@ -36,7 +36,7 @@ function showLanguage() {
   $("typed").setAttribute("aria-label", t(SAY.ask));
   $("listen").setAttribute("aria-label", t(SAY.listen));
   $("offence-photo").alt = t(SAY.photo);
-  $("translate").hidden = $("language").value === "en-IN";
+  document.querySelectorAll("[data-close]").forEach((button) => button.setAttribute("aria-label", t(SAY.close)));
   if (facts) drawFacts();
   if (answer) drawAnswer();
 }
@@ -58,24 +58,27 @@ function display(steps) {
   document.body.dataset.step = steps[0];
   for (const step of ["photos", "facts", "answer", "speak"]) $(`step-${step}`).hidden = !steps.includes(step);
   $("again").hidden = steps[0] !== "answer";
-  window.scrollTo(0, 0);
+  closeSheets();
+}
+
+function closeSheets() {
+  document.querySelectorAll("dialog[open]").forEach((sheet) => sheet.close());
 }
 
 function fail(english) {
   setText($("error"), english);
-  $("error").hidden = false;
-  $("error").scrollIntoView({ block: "center" });
+  $("error").showPopover();
 }
 
 function busy(text) {
-  $("status").hidden = !text;
   setText($("status"), text || "");
+  $("status").togglePopover(Boolean(text));
   document.querySelectorAll("button").forEach((b) => (b.disabled = Boolean(text)));
   $("read").disabled = Boolean(text) || !(files.challan && files.mine);
 }
 
 async function post(url, fields, message) {
-  $("error").hidden = true;
+  $("error").hidePopover();
   busy(message);
   try {
     const body = new FormData();
@@ -106,7 +109,7 @@ async function shrink(file) {
 }
 
 async function setFile(slot, file) {
-  $("error").hidden = true;
+  $("error").hidePopover();
   const box = $(slot).closest(".picker"), image = box.querySelector("img");
   delete files[slot];
   image.hidden = true;
@@ -214,6 +217,8 @@ function drawAnswer() {
   }));
   $("heard").textContent = answer.heard ? `${t(SAY.heard)} ${answer.heard}` : "";
   $("letter-local").hidden = true; // It was in the language before.
+  $("letter").hidden = false;
+  $("translate").hidden = $("language").value === "en-IN";
   sayReply();
 }
 
@@ -239,7 +244,7 @@ function showAnswer() {
   drawAnswer();
   $("choose").hidden = $("offence-photo").hidden = answer.verdict !== "look_closer";
   $("offence-photo").src = URL.createObjectURL(files.offence || files.challan);
-  $("letter-box").hidden = !answer.letter;
+  $("open-letter").hidden = !answer.letter;
   $("letter").value = answer.letter;
 
   askFirst();
@@ -286,9 +291,15 @@ async function record() {
   $("record").classList.add("recording");
 }
 
+document.querySelectorAll("[data-open]").forEach((button) => button.addEventListener("click", () => $(button.dataset.open).showModal()));
+document.querySelectorAll("[data-close]").forEach((button) => button.addEventListener("click", closeSheets));
+document.querySelectorAll("dialog").forEach((sheet) => sheet.addEventListener("click", (event) => event.target === sheet && sheet.close()));
+$("error").addEventListener("click", () => $("error").hidePopover());
+
 for (const slot of ["challan", "offence", "mine"]) $(slot).addEventListener("change", (event) => setFile(slot, event.target.files[0]));
 
 document.querySelectorAll("[data-sample]").forEach((button) => button.addEventListener("click", async () => {
+  closeSheets();
   for (const [slot, name] of [["challan", "challan"], ["offence", button.dataset.sample], ["mine", "mine"]]) {
     const blob = await (await fetch(`samples/${name}.png`)).blob();
     await setFile(slot, new File([blob], `${name}.png`, { type: "image/png" }));
@@ -303,8 +314,8 @@ $("read").addEventListener("click", async () => {
   facts = result.facts;
   askFirst();
   drawFacts();
-  $("more").open = !facts.challan.plate || !facts.challan.issue_date; // Point at what could not be read.
   show("facts");
+  if (!facts.challan.plate || !facts.challan.issue_date) $("more").showModal(); // These could not be read.
 });
 $("offence-photo").addEventListener("click", () => window.open($("offence-photo").src));
 $("listen").addEventListener("click", () => ($("voice").paused ? $("voice").play() : $("voice").pause()));
@@ -327,13 +338,17 @@ $("copy").addEventListener("click", async () => {
 $("translate").addEventListener("click", async () => {
   const language = $("language").value;
   const result = await post("/api/letter-in", { letter: $("letter").value, language }, SAY.translating);
-  if (result && $("language").value === language) { $("letter-local").textContent = result.letter; $("letter-local").hidden = false; }
+  if (result && $("language").value === language) {
+    $("letter-local").textContent = result.letter;
+    $("letter-local").hidden = false;
+    $("letter").hidden = $("translate").hidden = true; // Copying still copies the English letter.
+  }
 });
 $("facts-ok").addEventListener("click", () => show("speak"));
 $("back").addEventListener("click", () => show("photos"));
 window.addEventListener("popstate", ({ state }) => {
   $("voice").pause();
-  $("error").hidden = true;
+  $("error").hidePopover();
   const steps = facts && state ? state : ["photos"];
   if (steps[0] === "speak") askFirst();
   display(steps[0] === "answer" && !answer ? ["facts"] : steps);

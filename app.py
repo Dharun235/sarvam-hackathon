@@ -31,8 +31,8 @@ INDIA = ZoneInfo("Asia/Kolkata")
 
 # Rough highest cost of one request in rupees. Together they keep strangers from using up the Sarvam credit.
 READ_COST, ANSWER_COST, SPEECH_COST, COST_PER_LETTER_CHARACTER = 3, 0.5, 1, 0.002
-DAILY_RUPEES = float(os.environ.get("DAILY_RUPEES", 150))
-PERSON_RUPEES = float(os.environ.get("PERSON_RUPEES", 40))
+DAILY_RUPEES = float(os.environ.get("DAILY_RUPEES", "150"))
+PERSON_RUPEES = float(os.environ.get("PERSON_RUPEES", "40"))
 WORDS = json.loads((Path(__file__).parent / "static" / "i18n.json").read_text())
 
 app = FastAPI(title="Challan checker")

@@ -10,8 +10,8 @@ from datetime import date, timedelta
 # Rule 167, Central Motor Vehicles Rules 1989, as substituted on 20 January 2026.
 CONTEST_DAYS = 45
 
-# Characters that number plate cameras and OCR commonly swap.
-LOOKALIKES = ["0ODQ", "1IL", "2Z", "5S", "8B", "6G", "4A", "7T", "VY", "MNW", "UV"]
+# Characters that cameras, OCR and people commonly swap. EF and 89 come from cases reported in India.
+LOOKALIKES = ["0ODQ", "1IL", "2Z", "5S", "8B", "6G", "4A", "7T", "VY", "MNW", "UV", "EF", "89"]
 
 # What each reason needs as proof, and how the letter states it.
 REASONS = {

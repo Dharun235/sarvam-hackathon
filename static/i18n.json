@@ -120,13 +120,13 @@
   "Try an example": "एक उदाहरण आज़माएँ",
   "More than one vehicle in the photo. Is this the right one?": "फोटो में एक से ज़्यादा वाहन हैं। क्या यही सही वाला है?",
   "Open the official website": "सरकारी वेबसाइट खोलें",
-  "Read it and add your name": "इसे पढ़ें और अपना नाम जोड़ें",
   "For example: This is not my scooter.": "जैसे: यह मेरा स्कूटर नहीं है।",
-  "This is not legal advice": "यह कानूनी सलाह नहीं है",
   "The 45 days are counted from the issue date. Your state may have different steps. Delhi challans go to the Delhi Traffic Police website.": "45 दिन चालान जारी होने की तारीख़ से गिने जाते हैं। आपके राज्य में तरीक़े अलग हो सकते हैं। दिल्ली के चालान दिल्ली ट्रैफ़िक पुलिस की वेबसाइट पर जाते हैं।",
-  "Wrong challan? I write your letter.": "गलत चालान है? मैं आपकी चिट्ठी लिख दूँगा।",
   "Listen": "सुनें",
-  "Look at the photo. Is the number there really different from yours?": "फ़ोटो को देखिए। क्या वहाँ लिखा नंबर प्लेट सचमुच आपके नंबर प्लेट से अलग है?"
+  "Look at the photo. Is the number there really different from yours?": "फ़ोटो को देखिए। क्या वहाँ लिखा नंबर प्लेट सचमुच आपके नंबर प्लेट से अलग है?",
+  "Not legal advice": "यह कानूनी सलाह नहीं है",
+  "Close": "बंद करें",
+  "Same number, different colour": "एक ही नंबर, अलग रंग"
  },
  "ta-IN": {
   "Is this challan really yours?": "இந்த சலான் உண்மையாக உங்களுடையதா?",
@@ -249,13 +249,13 @@
   "Try an example": "ஒரு உதாரணத்தை முயற்சிக்கவும்",
   "More than one vehicle in the photo. Is this the right one?": "போட்டோவில் ஒன்றுக்கு மேற்பட்ட வாகனங்கள் உள்ளன. இதுதான் சரியானதா?",
   "Open the official website": "அதிகாரப்பூர்வ இணையதளத்தைத் திறக்கவும்",
-  "Read it and add your name": "படித்துவிட்டு உங்கள் பெயரைச் சேர்க்கவும்",
   "For example: This is not my scooter.": "உதாரணம்: இது என் ஸ்கூட்டர் அல்ல.",
-  "This is not legal advice": "இது சட்ட ஆலோசனை அல்ல",
   "The 45 days are counted from the issue date. Your state may have different steps. Delhi challans go to the Delhi Traffic Police website.": "45 நாட்கள் என்பவை சலான் வழங்கிய தேதியிலிருந்து கணக்கிடப்படும். உங்கள் மாநிலத்தில் வேறுபட்ட வழிமுறைகள் இருக்கலாம். தில்லி சலான்களுக்கு தில்லி போக்குவரத்து காவல் இணையதளம் செல்லவும்.",
-  "Wrong challan? I write your letter.": "சரியில்லாத சலானா? உங்களுக்காக கடிதம் எழுதுகிறேன்.",
   "Listen": "கேளுங்கள்",
-  "Look at the photo. Is the number there really different from yours?": "போட்டோவைப் பாருங்கள். அதில் இருக்கும் நம்பர் பிளேட் உங்களுடையதிலிருந்து உண்மையிலேயே வேறுபட்டிருக்கிறதா?"
+  "Look at the photo. Is the number there really different from yours?": "போட்டோவைப் பாருங்கள். அதில் இருக்கும் நம்பர் பிளேட் உங்களுடையதிலிருந்து உண்மையிலேயே வேறுபட்டிருக்கிறதா?",
+  "Not legal advice": "இது சட்ட ஆலோசனை அல்ல",
+  "Close": "மூடு",
+  "Same number, different colour": "ஒரே எண், வெவ்வேறு நிறம்"
  },
  "te-IN": {
   "Is this challan really yours?": "ఈ చలాన్ నిజంగా మీదేనా?",
@@ -378,13 +378,13 @@
   "Try an example": "ఉదాహరణ చూడండి",
   "More than one vehicle in the photo. Is this the right one?": "ఫోటోలో ఒకటి కంటే ఎక్కువ వాహనాలు ఉన్నాయి. ఇదే సరైనదా?",
   "Open the official website": "అధికారిక వెబ్‌సైట్ తెరవండి",
-  "Read it and add your name": "చదివి, మీ పేరు చేర్చండి",
   "For example: This is not my scooter.": "ఉదాహరణకు: ఇది నా స్కూటర్ కాదు.",
-  "This is not legal advice": "ఇది చట్టపరమైన సలహా కాదు",
   "The 45 days are counted from the issue date. Your state may have different steps. Delhi challans go to the Delhi Traffic Police website.": "45 రోజులు జారీ చేసిన తేదీ నుండి లెక్కిస్తారు. మీ రాష్ట్రానికి వేరే విధానం ఉండవచ్చు. ఢిల్లీ ఛాలన్ల కోసం ఢిల్లీ ట్రాఫిక్ పోలీస్ వెబ్‌సైట్‌కి వెళ్లండి.",
-  "Wrong challan? I write your letter.": "చలాన్ తప్పా? మీ కోసం లేఖ రాస్తాను.",
   "Listen": "వినండి",
-  "Look at the photo. Is the number there really different from yours?": "ఫోటో చూడండి. అందులో ఉన్న నంబర్ ప్లేట్ మీది నుంచి నిజంగా భిన్నంగా ఉందా?"
+  "Look at the photo. Is the number there really different from yours?": "ఫోటో చూడండి. అందులో ఉన్న నంబర్ ప్లేట్ మీది నుంచి నిజంగా భిన్నంగా ఉందా?",
+  "Not legal advice": "ఇది చట్టపరమైన సలహా కాదు",
+  "Close": "మూసివేయి",
+  "Same number, different colour": "అదే నంబర్, వేరే రంగు"
  },
  "kn-IN": {
   "Is this challan really yours?": "ಈ ಚಲಾನ್ ನಿಜವಾಗಿಯೂ ನಿಮ್ಮದೇ?",
@@ -507,13 +507,13 @@
   "Try an example": "ಉದಾಹರಣೆ ನೋಡಿ",
   "More than one vehicle in the photo. Is this the right one?": "ಫೋಟೋದಲ್ಲಿ ಒಂದಕ್ಕಿಂತ ಹೆಚ್ಚು ವಾಹನಗಳಿವೆ. ಇದೇ ಸರಿಯಾದದ್ದಾ?",
   "Open the official website": "ಅಧಿಕೃತ ಜಾಲತಾಣ ತೆರೆಯಿರಿ",
-  "Read it and add your name": "ಓದಿ ನಿಮ್ಮ ಹೆಸರು ಸೇರಿಸಿ",
   "For example: This is not my scooter.": "ಉದಾಹರಣೆಗೆ: ಇದು ನನ್ನ ಸ್ಕೂಟರ್ ಅಲ್ಲ.",
-  "This is not legal advice": "ಇದು ಕಾನೂನು ಸಲಹೆಯಲ್ಲ",
   "The 45 days are counted from the issue date. Your state may have different steps. Delhi challans go to the Delhi Traffic Police website.": "45 ದಿನಗಳ ಲೆಕ್ಕವು ಚಲಾನ್ ನೀಡಿದ ದಿನಾಂಕದಿಂದ ಆರಂಭವಾಗುತ್ತದೆ. ನಿಮ್ಮ ರಾಜ್ಯದಲ್ಲಿ ಕೆಲವು ಹಂತಗಳು ಬೇರೆ ಇರಬಹುದು. ದೆಹಲಿ ಚಲಾನ್‌ಗಳಿಗಾಗಿ ದೆಹಲಿ ಟ್ರಾಫಿಕ್ ಪೊಲೀಸ್ ವೆಬ್‌ಸೈಟ್ ನೋಡಿ.",
-  "Wrong challan? I write your letter.": "ಚಲಾನ್ ತಪ್ಪಾಗಿದೆಯಾ? ನಾನು ನಿಮ್ಮ ಪತ್ರ ಬರೆದುಕೊಡುತ್ತೇನೆ.",
   "Listen": "ಕೇಳಿ",
-  "Look at the photo. Is the number there really different from yours?": "ಫೋಟೋ ನೋಡಿ. ಅಲ್ಲಿರುವ ನಂಬರ್ ಪ್ಲೇಟ್ ನಿಮ್ಮದಕ್ಕಿಂತ ನಿಜವಾಗಿಯೂ ಬೇರೆಯಾಗಿದೆಯಾ?"
+  "Look at the photo. Is the number there really different from yours?": "ಫೋಟೋ ನೋಡಿ. ಅಲ್ಲಿರುವ ನಂಬರ್ ಪ್ಲೇಟ್ ನಿಮ್ಮದಕ್ಕಿಂತ ನಿಜವಾಗಿಯೂ ಬೇರೆಯಾಗಿದೆಯಾ?",
+  "Not legal advice": "ಇದು ಕಾನೂನು ಸಲಹೆಯಲ್ಲ",
+  "Close": "ಮುಚ್ಚಿ",
+  "Same number, different colour": "ಒಂದೇ ಸಂಖ್ಯೆ, ಬೇರೆ ಬಣ್ಣ"
  },
  "ml-IN": {
   "Is this challan really yours?": "ഈ ചലൻ ശരിക്കും നിങ്ങളുടേതാണോ?",
@@ -636,13 +636,13 @@
   "Try an example": "ഒരു ഉദാഹരണം പരീക്ഷിക്കൂ",
   "More than one vehicle in the photo. Is this the right one?": "ഫോട്ടോയിൽ ഒന്നിലധികം വാഹനങ്ങളുണ്ട്. ഇതാണോ ശരിയായത്?",
   "Open the official website": "ഔദ്യോഗിക വെബ്സൈറ്റ് തുറക്കൂ",
-  "Read it and add your name": "ഇത് വായിച്ച് നിങ്ങളുടെ പേര് ചേർക്കൂ",
   "For example: This is not my scooter.": "ഉദാഹരണത്തിന്: ഇത് എന്റെ സ്കൂട്ടർ അല്ല.",
-  "This is not legal advice": "ഇത് നിയമപരമായ ഉപദേശമല്ല",
   "The 45 days are counted from the issue date. Your state may have different steps. Delhi challans go to the Delhi Traffic Police website.": "45 ദിവസം എന്നത് ചല്ലാൻ ഇറങ്ങിയ തീയതി മുതലാണ് കണക്കാക്കുന്നത്. നിങ്ങളുടെ സംസ്ഥാനത്ത് വ്യത്യസ്ത നടപടിക്രമങ്ങൾ ആയിരിക്കാം. ഡൽഹി ചല്ലാനുകൾക്കായി ഡൽഹി ട്രാഫിക് പോലീസ് വെബ്സൈറ്റ് സന്ദർശിക്കുക.",
-  "Wrong challan? I write your letter.": "ചാലൻ തെറ്റാണോ? ഞാൻ നിങ്ങളുടെ കത്ത് എഴുതിത്തരും.",
   "Listen": "കേൾക്കൂ",
-  "Look at the photo. Is the number there really different from yours?": "ഫോട്ടോ നോക്കൂ. അവിടെ കാണുന്ന നമ്പർ പ്ലേറ്റ് നിങ്ങളുടേതിൽ നിന്ന് യഥാർത്ഥത്തിൽ വ്യത്യസ്തമാണോ?"
+  "Look at the photo. Is the number there really different from yours?": "ഫോട്ടോ നോക്കൂ. അവിടെ കാണുന്ന നമ്പർ പ്ലേറ്റ് നിങ്ങളുടേതിൽ നിന്ന് യഥാർത്ഥത്തിൽ വ്യത്യസ്തമാണോ?",
+  "Not legal advice": "ഇത് നിയമപരമായ ഉപദേശമല്ല",
+  "Close": "അടയ്ക്കുക",
+  "Same number, different colour": "ഒരേ നമ്പർ, വ്യത്യസ്ത നിറം"
  },
  "mr-IN": {
   "Is this challan really yours?": "हा चलान खरोक्च तुमचा आहे का?",
@@ -765,13 +765,13 @@
   "Try an example": "उदाहरण पहा",
   "More than one vehicle in the photo. Is this the right one?": "फोटोमध्ये एकापेक्षा जास्त वाहने आहेत. हेच बरोबर आहे का?",
   "Open the official website": "अधिकृत संकेतस्थळ उघडा",
-  "Read it and add your name": "वाचा आणि तुमचे नाव लिहा",
   "For example: This is not my scooter.": "उदाहरणार्थ: ही माझी स्कूटर नाही.",
-  "This is not legal advice": "ही कायदेशीर सल्ला नाही",
   "The 45 days are counted from the issue date. Your state may have different steps. Delhi challans go to the Delhi Traffic Police website.": "हे ४५ दिवस चलन काढल्याच्या तारखेपासून मोजले जातात. तुमच्या राज्यात वेगळी पायरी असू शकते. दिल्लीची चलने दिल्ली ट्रॅफिक पोलीस संकेतस्थळावर जातात.",
-  "Wrong challan? I write your letter.": "चुकीचा चलन आहे का? मी तुमचे पत्र लिहून देतो.",
   "Listen": "ऐका",
-  "Look at the photo. Is the number there really different from yours?": "फोटो बघा. त्यातील नंबर प्लेट खरंच तुमच्यापेक्षा वेगळी आहे का?"
+  "Look at the photo. Is the number there really different from yours?": "फोटो बघा. त्यातील नंबर प्लेट खरंच तुमच्यापेक्षा वेगळी आहे का?",
+  "Not legal advice": "हे कायदेशीर सल्ला नाही",
+  "Close": "बंद करा",
+  "Same number, different colour": "तोच नंबर, वेगळा रंग"
  },
  "bn-IN": {
   "Is this challan really yours?": "এই চালানটা কি সত্যিই আপনার?",
@@ -894,13 +894,13 @@
   "Try an example": "একটা উদাহরণ দেখুন",
   "More than one vehicle in the photo. Is this the right one?": "ছবিতে একাধিক গাড়ি আছে। এটাই কি ঠিক গাড়ি?",
   "Open the official website": "সরকারি ওয়েবসাইট খুলুন",
-  "Read it and add your name": "পড়ে নিন আর নিজের নাম লিখুন",
   "For example: This is not my scooter.": "যেমন: এই স্কুটারটা আমার নয়।",
-  "This is not legal advice": "এটা আইনি পরামর্শ নয়",
   "The 45 days are counted from the issue date. Your state may have different steps. Delhi challans go to the Delhi Traffic Police website.": "৪৫ দিন গোনা হয় চালান জারির তারিখ থেকে। আপনার রাজ্যের পদ্ধতি একটু আলাদা হতে পারে। দিল্লির চালান দিল্লি ট্রাফিক পুলিশের ওয়েবসাইটে যায়।",
-  "Wrong challan? I write your letter.": "ভুল চালান? আমি আপনার চিঠি লিখে দিই।",
   "Listen": "শুনুন",
-  "Look at the photo. Is the number there really different from yours?": "ছবিটা দেখুন। ওখানে দেখা যাচ্ছে যে নাম্বার প্লেট, সেটা কি সত্যিই আপনারটার থেকে আলাদা?"
+  "Look at the photo. Is the number there really different from yours?": "ছবিটা দেখুন। ওখানে দেখা যাচ্ছে যে নাম্বার প্লেট, সেটা কি সত্যিই আপনারটার থেকে আলাদা?",
+  "Not legal advice": "এটা আইনি পরামর্শ নয়",
+  "Close": "বন্ধ করুন",
+  "Same number, different colour": "একই নম্বর, ভিন্ন রঙ"
  },
  "gu-IN": {
   "Is this challan really yours?": "શું આ ચલણ ખરેખર તમારું છે?",
@@ -1023,13 +1023,13 @@
   "Try an example": "એક ઉદાહરણ જુઓ",
   "More than one vehicle in the photo. Is this the right one?": "ફોટામાં એકથી વધુ વાહન છે. શું આ જ સાચું છે?",
   "Open the official website": "સત્તાવાર વેબસાઇટ ખોલો",
-  "Read it and add your name": "વાંચો અને તમારું નામ ઉમેરો",
   "For example: This is not my scooter.": "દાખલા તરીકે: આ મારી સ્કૂટર નથી.",
-  "This is not legal advice": "આ કાનૂની સલાહ નથી",
   "The 45 days are counted from the issue date. Your state may have different steps. Delhi challans go to the Delhi Traffic Police website.": "45 દિવસની ગણતરી જારી થયાની તારીખથી થાય છે. તમારા રાજ્યમાં અલગ પગલાં હોઈ શકે. દિલ્હીના ચલણ માટે દિલ્હી ટ્રાફિક પોલીસની વેબસાઇટ પર જવું પડે છે.",
   "Listen": "સાંભળો",
   "Look at the photo. Is the number there really different from yours?": "ફોટો જુઓ. તેમાં નંબર પ્લેટ પર લખ્યો નંબર ખરેખર તમારા નંબરથી અલગ છે?",
-  "Wrong challan? I write your letter.": "ચોપડે ન આવતી ચલણ? હું તમારો પત્ર લખી આપું."
+  "Not legal advice": "કાનૂની સલાહ નથી",
+  "Close": "બંધ કરો",
+  "Same number, different colour": "એક જ નંબર, અલગ રંગ"
  },
  "pa-IN": {
   "Is this challan really yours?": "ਕੀ ਇਹ ਚਲਾਨ ਸੱਚਮੁੱਚ ਤੁਹਾਡਾ ਹੈ?",
@@ -1152,13 +1152,13 @@
   "Try an example": "ਇੱਕ ਉਦਾਹਰਨ ਵੇਖੋ",
   "More than one vehicle in the photo. Is this the right one?": "ਫੋਟੋ ਵਿੱਚ ਇੱਕ ਤੋਂ ਵੱਧ ਵਾਹਨ ਹਨ। ਕੀ ਇਹੀ ਸਹੀ ਵਾਹਨ ਹੈ?",
   "Open the official website": "ਸਰਕਾਰੀ ਵੈੱਬਸਾਈਟ ਖੋਲ੍ਹੋ",
-  "Read it and add your name": "ਇਸ ਨੂੰ ਪੜ੍ਹੋ ਅਤੇ ਆਪਣਾ ਨਾਮ ਜੋੜੋ",
   "For example: This is not my scooter.": "ਉਦਾਹਰਨ ਵਜੋਂ: ਇਹ ਮੇਰਾ ਸਕੂਟਰ ਨਹੀਂ ਹੈ।",
-  "This is not legal advice": "ਇਹ ਕਾਨੂੰਨੀ ਸਲਾਹ ਨਹੀਂ ਹੈ",
   "The 45 days are counted from the issue date. Your state may have different steps. Delhi challans go to the Delhi Traffic Police website.": "45 ਦਿਨ ਜਾਰੀ ਹੋਣ ਦੀ ਤਾਰੀਖ਼ ਤੋਂ ਗਿਣੇ ਜਾਂਦੇ ਹਨ। ਤੁਹਾਡੇ ਰਾਜ ਦੇ ਕਦਮ ਵੱਖਰੇ ਹੋ ਸਕਦੇ ਹਨ। ਦਿੱਲੀ ਦੇ ਚਲਾਨ ਦਿੱਲੀ ਟ੍ਰੈਫਿਕ ਪੁਲਿਸ ਦੀ ਵੈੱਬਸਾਈਟ ਉੱਤੇ ਜਾਂਦੇ ਹਨ।",
-  "Wrong challan? I write your letter.": "ਗਲਤ ਚਲਾਨ ਹੈ? ਮੈਂ ਤੁਹਾਡੀ ਚਿੱਠੀ ਲਿਖ ਦਿੰਦਾ ਹਾਂ।",
   "Listen": "ਸੁਣੋ",
-  "Look at the photo. Is the number there really different from yours?": "ਫੋਟੋ ਵੇਖੋ। ਕੀ ਉੱਥੇ ਦਾ ਨੰਬਰ ਪਲੇਟ ਸੱਚਮੁੱਚ ਤੁਹਾਡੇ ਨਾਲੋਂ ਵੱਖਰਾ ਹੈ?"
+  "Look at the photo. Is the number there really different from yours?": "ਫੋਟੋ ਵੇਖੋ। ਕੀ ਉੱਥੇ ਦਾ ਨੰਬਰ ਪਲੇਟ ਸੱਚਮੁੱਚ ਤੁਹਾਡੇ ਨਾਲੋਂ ਵੱਖਰਾ ਹੈ?",
+  "Not legal advice": "ਕਾਨੂੰਨੀ ਸਲਾਹ ਨਹੀਂ ਹੈ",
+  "Close": "ਬੰਦ ਕਰੋ",
+  "Same number, different colour": "ਉਹੀ ਨੰਬਰ, ਵੱਖਰਾ ਰੰਗ"
  },
  "od-IN": {
   "Is this challan really yours?": "ଏହି ଚାଲାନ୍ ଆସେ ତ ଆପଣଙ୍କର?",
@@ -1281,12 +1281,12 @@
   "Try an example": "ଏକ ଉଦାହରଣ ଦେଖନ୍ତୁ",
   "More than one vehicle in the photo. Is this the right one?": "ଫୋଟୋରେ ଏକାଧିକ ଗାଡ଼ି ଅଛି। ଏହା ଠିକ୍ ଗାଡ଼ି କି?",
   "Open the official website": "ସରକାରୀ ୱେବସାଇଟ୍ ଖୋଲନ୍ତୁ",
-  "Read it and add your name": "ପଢ଼ନ୍ତୁ ଆଉ ନିଜ ନାମ ଲେଖନ୍ତୁ",
   "For example: This is not my scooter.": "ଉଦାହରଣ ସ୍ୱରୂପ: ଏହା ମୋ ସ୍କୁଟର ନୁହେଁ।",
-  "This is not legal advice": "ଏହା ଆଇନଗତ ପରାମର୍ଶ ନୁହେଁ",
   "The 45 days are counted from the issue date. Your state may have different steps. Delhi challans go to the Delhi Traffic Police website.": "୪୫ ଦିନ ଗଣାଯାଏ ଚାଳାନ ଜାରି ହେବା ତାରିଖଠାରୁ। ଆପଣଙ୍କ ରାଜ୍ୟର ପଦ୍ଧତି ଅଲଗା ହୋଇପାରେ। ଦିଲ୍ଲୀର ଚାଳାନ ଦିଲ୍ଲୀ ଟ୍ରାଫିକ୍ ପୋଲିସ୍ ୱେବସାଇଟ୍‌ରେ ଯାଏ।",
-  "Wrong challan? I write your letter.": "ଭୁଲ ଚାଲାନ ହୋଇଛି କି? ମୁଁ ଆପଣଙ୍କ ପାଇଁ ଚିଠି ଲେଖିଦିଏ।",
   "Listen": "ଶୁଣନ୍ତୁ",
-  "Look at the photo. Is the number there really different from yours?": "ଫୋଟୋଟିକୁ ଦେଖନ୍ତୁ। ସେଠାରେ ଥିବା ନମ୍ବର ପ୍ଲେଟ୍ ଆପଣଙ୍କଠାରୁ ସତ୍ୟି ଅଲଗା କି?"
+  "Look at the photo. Is the number there really different from yours?": "ଫୋଟୋଟିକୁ ଦେଖନ୍ତୁ। ସେଠାରେ ଥିବା ନମ୍ବର ପ୍ଲେଟ୍ ଆପଣଙ୍କଠାରୁ ସତ୍ୟି ଅଲଗା କି?",
+  "Not legal advice": "ଏହା ଆଇନଗତ ପରାମର୍ଶ ନୁହେଁ",
+  "Close": "ବନ୍ଦ କରନ୍ତୁ",
+  "Same number, different colour": "ସମାନ ନମ୍ବର, ଅଲଗା ରଙ୍ଗ"
  }
 }
