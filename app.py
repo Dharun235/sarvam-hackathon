@@ -153,13 +153,15 @@ def decide(
     reason = reason or None
 
     verdict, why = checks.decide(facts, reason, has_proof)
+    reply = checks.spoken_reply(verdict, why, reason, has_proof, days)
     return {
         "verdict": verdict,
         "checks": rows,
         "heard": heard,
         "statement": statement,
         "reason": reason,
-        "reply": checks.spoken_reply(verdict, why, reason, has_proof, days),
+        "reply": reply,
+        "shown": [sentence for sentence in reply if sentence not in checks.SPOKEN_ONLY],
         "days": days,
         "letter": checks.write_letter(facts, verdict, reason, statement),
     }

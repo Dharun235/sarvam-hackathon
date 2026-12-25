@@ -15,11 +15,12 @@ const SAY = {
   photo: "Offence photo", mine: "Your vehicle", plate: "Number plate", type: "Vehicle type", colour: "Colour",
   start: "Start speaking", stop: "Stop and check", answer: "Answer the question", ask: "Tell me what is wrong",
   reading: "Reading the photos. This can take a minute.", checking: "Checking", translating: "Translating",
-  heard: "You said:", copy: "Copy the letter", copied: "Copied",
+  heard: "You said:", listen: "Listen", copy: "Copy the letter", copied: "Copied",
   offline: "No connection. Check your internet and try again.", failed: "Something went wrong. Please try again.",
   badPhoto: "This photo could not be opened. Try a JPG or PNG.", noMic: "The microphone is blocked. Allow it in your browser, or type instead.",
 };
 // TEXT END
+const MARKS = { match: "\u2713", mismatch: "\u2715", close: "\u2248", unknown: "?" };
 const files = {};
 let words = {}, facts = null, answer = null, pending = {}, recorder = null;
 
@@ -33,6 +34,8 @@ function showLanguage() {
   });
   $("record").lastElementChild.textContent = t(recorder ? SAY.stop : SAY.start);
   $("typed").setAttribute("aria-label", t(SAY.ask));
+  $("listen").setAttribute("aria-label", t(SAY.listen));
+  $("offence-photo").alt = t(SAY.photo);
   $("translate").hidden = $("language").value === "en-IN";
   if (facts) drawFacts();
   if (answer) drawAnswer();
@@ -43,8 +46,15 @@ function setText(el, english) {
   el.textContent = t(english);
 }
 
-// Show one step. The answer and the next question can share the screen.
+// Go to a step and remember it, so the phone's back button goes one step back instead of leaving.
 function show(...steps) {
+  if (document.body.dataset.step === steps[0]) history.replaceState(steps, "");
+  else history.pushState(steps, "");
+  display(steps);
+}
+
+// The answer and the next question can share the screen.
+function display(steps) {
   document.body.dataset.step = steps[0];
   for (const step of ["photos", "facts", "answer", "speak"]) $(`step-${step}`).hidden = !steps.includes(step);
   $("again").hidden = steps[0] !== "answer";
@@ -116,17 +126,23 @@ async function setFile(slot, file) {
   busy("");
 }
 
-function field(label, value, options, onChange, className) {
+function field(label, value, options, onChange) {
   const wrap = document.createElement("label");
   wrap.className = "field";
   wrap.textContent = label;
   const input = document.createElement(options ? "select" : "input");
   if (options) for (const option of options) input.add(new Option(t(option), option));
   input.value = value;
-  if (className) input.className = className;
   input.addEventListener("input", () => onChange(input.value));
   wrap.append(input);
   return wrap;
+}
+
+// The photo above makes these values clear, so their names are only for screen readers.
+function bare(name, ...rest) {
+  const input = field("", ...rest);
+  input.lastChild.setAttribute("aria-label", t(name));
+  return input;
 }
 
 function drawFacts() {
@@ -137,8 +153,8 @@ function drawFacts() {
     heading.textContent = image.alt = t(SAY[part]);
     image.src = URL.createObjectURL(file);
     image.addEventListener("click", () => window.open(image.src));
-    column.append(heading, image, field(t(SAY.plate), facts[part].plate, null, change(part, "plate")),
-      field(t(SAY.type), facts[part].type, TYPES, change(part, "type")), field(t(SAY.colour), facts[part].colour, COLOURS, change(part, "colour")));
+    column.append(heading, image, bare(SAY.plate, facts[part].plate, null, change(part, "plate")),
+      bare(SAY.type, facts[part].type, TYPES, change(part, "type")), bare(SAY.colour, facts[part].colour, COLOURS, change(part, "colour")));
     return column;
   }));
   $("details").replaceChildren(...Object.entries(DETAILS).map(([key, label]) => {
@@ -184,13 +200,18 @@ function drawAnswer() {
   }
   $("checks").replaceChildren(...answer.checks.map((check) => {
     const item = document.createElement("li"), result = document.createElement("span");
-    item.textContent = t(CHECKS[check.id]);
     result.className = check.result;
-    result.textContent = t(RESULTS[check.result]);
-    item.append(result);
+    result.textContent = MARKS[check.result];
+    result.role = "img";
+    result.ariaLabel = result.title = t(RESULTS[check.result]);
+    item.append(result, t(CHECKS[check.id]));
     return item;
   }));
-  $("reply").textContent = answer.reply.map(t).join(" ").replace("{days}", answer.days);
+  $("reply").replaceChildren(...answer.shown.map((sentence) => {
+    const line = document.createElement("p");
+    line.textContent = t(sentence).replace("{days}", answer.days);
+    return line;
+  }));
   $("heard").textContent = answer.heard ? `${t(SAY.heard)} ${answer.heard}` : "";
   $("letter-local").hidden = true; // It was in the language before.
   sayReply();
@@ -200,7 +221,7 @@ function drawAnswer() {
 async function sayReply() {
   const spoken = answer, language = $("language").value;
   $("voice").pause();
-  $("voice").hidden = true;
+  $("listen").hidden = true;
   const body = new FormData();
   for (const sentence of spoken.reply) body.append("reply", sentence);
   body.append("language", language);
@@ -210,13 +231,14 @@ async function sayReply() {
   const { audio } = await response.json();
   if (answer !== spoken || $("language").value !== language || recorder) return; // Too late: things moved on.
   $("voice").src = `data:audio/mpeg;base64,${audio}`;
-  $("voice").hidden = false;
-  $("voice").play().catch(() => {}); // Some phones block autoplay. The controls stay visible.
+  $("listen").hidden = false;
+  $("voice").play().catch(() => {}); // Some phones block autoplay. The button still works.
 }
 
 function showAnswer() {
   drawAnswer();
-  $("zoomed").hidden = $("same").hidden = answer.verdict !== "look_closer";
+  $("choose").hidden = $("offence-photo").hidden = answer.verdict !== "look_closer";
+  $("offence-photo").src = URL.createObjectURL(files.offence || files.challan);
   $("letter-box").hidden = !answer.letter;
   $("letter").value = answer.letter;
 
@@ -284,6 +306,8 @@ $("read").addEventListener("click", async () => {
   $("more").open = !facts.challan.plate || !facts.challan.issue_date; // Point at what could not be read.
   show("facts");
 });
+$("offence-photo").addEventListener("click", () => window.open($("offence-photo").src));
+$("listen").addEventListener("click", () => ($("voice").paused ? $("voice").play() : $("voice").pause()));
 $("record").addEventListener("click", record);
 $("silent").addEventListener("click", () => decide());
 $("send-text").addEventListener("click", () => $("typed").value.trim() && decide({ text: $("typed").value }));
@@ -307,6 +331,13 @@ $("translate").addEventListener("click", async () => {
 });
 $("facts-ok").addEventListener("click", () => show("speak"));
 $("back").addEventListener("click", () => show("photos"));
+window.addEventListener("popstate", ({ state }) => {
+  $("voice").pause();
+  $("error").hidden = true;
+  const steps = facts && state ? state : ["photos"];
+  if (steps[0] === "speak") askFirst();
+  display(steps[0] === "answer" && !answer ? ["facts"] : steps);
+});
 $("again").addEventListener("click", async () => {
   $("voice").pause();
   for (const slot of ["challan", "offence", "mine"]) { $(slot).value = ""; await setFile(slot, null); }
@@ -315,6 +346,7 @@ $("again").addEventListener("click", async () => {
 });
 $("language").addEventListener("change", () => { localStorage.setItem("language", $("language").value); showLanguage(); });
 
+history.replaceState(null, ""); // A reloaded page starts again at the photos.
 $("hero-plates").append(plateRow("", "TN00A81234", "TN00AB1234"), plateRow("", "TN00AB1234", "TN00AB1234"));
 const phone = [...$("language").options].find((option) => navigator.language.startsWith(option.value.slice(0, 2)));
 $("language").value = localStorage.getItem("language") || phone?.value || "en-IN";

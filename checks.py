@@ -59,7 +59,7 @@ WHY = {
 SAY = {
     "wrong": "This challan looks wrong.",
     "letter": "Your letter is ready. Check it before you send it.",
-    "zoom": "Zoom in on the offence photo. Is the number there really different from yours?",
+    "zoom": "Look at the photo. Is the number there really different from yours?",
     "contest": "You can object to this challan.",
     "correct": "This challan looks correct.",
     "pay": "It is best to pay it on the official website.",
@@ -73,6 +73,8 @@ FIND = {
     for reason, text in REASONS.items()
 }
 
+# Only the voice says these. On the page, the heading, the plates and the letter already show them.
+SPOKEN_ONLY = {WHY["close"], SAY["wrong"], SAY["letter"], SAY["contest"], SAY["correct"]}
 SENTENCES = {sentence for table in (WHY, SAY, ASK, FIND) for sentence in table.values()}
 
 

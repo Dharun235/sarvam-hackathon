@@ -30,7 +30,7 @@ using only facts you saw on screen and could correct.
 | Show the letter in your language | Sarvam Translate |
 | Speak the answer | Bulbul v4 Flash |
 
-- If two plates differ only in lookalike characters, such as 8 and B, the page asks you to zoom in. It does not blame the camera for its own reading mistake.
+- If two plates differ only in lookalike characters, such as 8 and B, the page shows you the photo and asks. It does not blame the camera for its own reading mistake.
 - Colour alone never makes a challan "wrong", because night photos and repainting change it.
 - If Prism is less than 50% sure of your reason, the page asks again.
 - Every spoken sentence is fixed text, translated once and stored in `static/i18n.json`.
